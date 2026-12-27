@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="dc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140b02"/>
+      <stop offset="50%" stop-color="#2d1704"/>
+      <stop offset="100%" stop-color="#0a0501"/>
+    </linearGradient>
+    <linearGradient id="dc-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a2e0a"/>
+      <stop offset="50%" stop-color="#211303"/>
+      <stop offset="100%" stop-color="#59370c"/>
+    </linearGradient>
+    <linearGradient id="dc-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <!-- 3D Gold Trophy Gradients -->
+    <linearGradient id="dc-gold-cup" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="60%" stop-color="#eab308"/>
+      <stop offset="90%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <filter id="dc-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="dc-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#dc-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#dc-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#dc-phone-body)" stroke="#eab308" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#dc-screen)"/>
+
+  <!-- Inside Screen: Podium and Light Rays -->
+  <polygon points="120,168 180,168 165,135 135,135" fill="#fef3c7" opacity="0.25"/>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#140b02"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D GOLDEN TROPHY and BADGE ================= -->
+  <!-- Shadow on screen -->
+  <ellipse cx="185" cy="142" rx="48" ry="16" fill="#000000" opacity="0.75" filter="url(#dc-shadow)"/>
+
+  <!-- HERO 3D GOLDEN TROPHY CUP (Towering up and out past top rim) -->
+  <g transform="translate(185, 80)" filter="url(#dc-shadow)">
+    <!-- Base Pedestal -->
+    <rect x="-24" y="35" width="48" height="12" rx="3" fill="#451a03" stroke="#b45309" stroke-width="1.5"/>
+    <rect x="-16" y="26" width="32" height="10" rx="2" fill="url(#dc-gold-cup)"/>
+    <!-- Stem -->
+    <path d="M -8 18 L 8 18 L 4 28 L -4 28 Z" fill="url(#dc-gold-cup)"/>
+    <!-- Cup Body -->
+    <path d="M -28 -32 C -28 10, -14 20, 0 20 C 14 20, 28 10, 28 -32 Z" fill="url(#dc-gold-cup)" stroke="#ffffff" stroke-width="1.2"/>
+    <!-- Cup Handles (Left and Right) -->
+    <path d="M -26 -20 C -42 -20, -42 2, -20 6" fill="none" stroke="url(#dc-gold-cup)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 26 -20 C 42 -20, 42 2, 20 6" fill="none" stroke="url(#dc-gold-cup)" stroke-width="5" stroke-linecap="round"/>
+    <!-- Specular Highlight Sheen along Lip and Body -->
+    <ellipse cx="0" cy="-32" rx="28" ry="6" fill="#fffbeb" stroke="#fde047" stroke-width="1.5"/>
+    <ellipse cx="-8" cy="-8" rx="8" ry="14" fill="#ffffff" opacity="0.6" transform="rotate(-15 -8 -8)"/>
+    <!-- Star Emblem on Cup -->
+    <polygon points="0,-12 3,-4 11,-4 5,2 7,10 0,5 -7,10 -5,2 -11,-4 -3,-4" fill="#ffffff" filter="url(#dc-glow)"/>
+  </g>
+
+  <!-- 3D FLAMING CALENDAR BADGE Popping Out on Left -->
+  <g transform="translate(110, 95) rotate(-14)" filter="url(#dc-shadow)">
+    <rect x="-20" y="-22" width="40" height="44" rx="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+    <rect x="-20" y="-22" width="40" height="14" rx="4" fill="#ef4444"/>
+    <circle cx="-10" cy="-22" r="2.5" fill="#64748b"/>
+    <circle cx="10" cy="-22" r="2.5" fill="#64748b"/>
+    <!-- Flame Icon in Calendar -->
+    <path d="M 0 14 C -8 14, -10 6, -4 0 C -2 4, 2 3, 2 -2 C 8 3, 8 14, 0 14 Z" fill="#f59e0b" filter="url(#dc-glow)"/>
+  </g>
+
+  <!-- Golden Stars and Confetti Bursting Out -->
+  <polygon points="255,42 258,48 265,49 260,54 261,61 255,57 249,61 250,54 245,49 252,48" fill="#fde047" filter="url(#dc-glow)"/>
+  <circle cx="265" cy="115" r="3" fill="#ffffff" filter="url(#dc-glow)"/>
+  <circle cx="135" cy="40" r="2.5" fill="#fde047"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="88" height="22" rx="6" fill="#211303" stroke="#eab308" stroke-width="1.2" opacity="0.95"/>
+    <text x="44" y="15" fill="#eab308" font-family="system-ui, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.5" text-anchor="middle">DAILY QUEST</text>
+  </g>
+</svg>

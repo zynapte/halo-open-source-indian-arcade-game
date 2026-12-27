@@ -1,0 +1,86 @@
+# Rules starting with "/" apply to the repo root only.
+
+# Dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*.orig
+*.rej
+.claude/settings.local.json
+
+# Tauri and Rust (src-tauri/gen/*/.gitignore covers the generated mobile projects)
+src-tauri/target/
+src-tauri/gen/schemas/
+src-tauri/gen/android/.gradle/
+src-tauri/gen/android/build/
+src-tauri/gen/android/app/build/
+src-tauri/gen/apple/build/
+src-tauri/gen/apple/Pods/
+
+# Packaged apps
+*.apk
+*.aab
+*.ipa
+/release/
+
+# Environment and local files
+.env
+.env.*
+!.env.example
+*.local
+
+# Logs
+*.log
+/debug/
+
+# Signing keys and API credentials, wherever they end up (never commit)
+*.keystore
+*.jks
+*.pem
+*.p8
+*.p12
+*.cer
+*.certSigningRequest
+*.mobileprovision
+keystore.properties
+key.properties
+AuthKey_*
+*service-account*.json
+*firebase-adminsdk*.json
+
+# Firebase client config (each developer downloads their own)
+google-services.json
+GoogleService-Info.plist
+
+# Store publishing: everything in scripts/publish stays local except the docs and templates
+scripts/publish/*
+!scripts/publish/README.md
+!scripts/publish/.env.example
+!scripts/publish/apple-login.example.yml
+!scripts/publish/.gitkeep
+
+# Generated from app-icon.svg by `pnpm icons` (scripts/gen-icons.mjs); only the SVG is committed
+src-tauri/icons/
+src-tauri/gen/android/app/src/main/res/mipmap-*/*.png
+src-tauri/gen/apple/Assets.xcassets/AppIcon.appiconset/*.png
+app/public/halo-logo.svg
+app/public/favicon.ico
+docs/store/app-store/icon-*
+docs/store/play/icon-*
+docs/store/listing/icon-*
+
+# Recordings
+/videos/
+*.mp4
+*.salive

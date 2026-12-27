@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#140409"/>
+      <stop offset="50%" stop-color="#0a0a20"/>
+      <stop offset="100%" stop-color="#031024"/>
+    </linearGradient>
+    <linearGradient id="cb-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4a1525"/>
+      <stop offset="50%" stop-color="#141428"/>
+      <stop offset="100%" stop-color="#13385c"/>
+    </linearGradient>
+    <linearGradient id="cb-screen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#450a0a"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </linearGradient>
+    <!-- 3D Red Fire Orb -->
+    <radialGradient id="cb-orb-red" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#f87171"/>
+      <stop offset="70%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </radialGradient>
+    <!-- 3D Blue Plasma Orb -->
+    <radialGradient id="cb-orb-blue" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#38bdf8"/>
+      <stop offset="70%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </radialGradient>
+    <filter id="cb-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="cb-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#cb-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#cb-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#cb-phone-body)" stroke="#f43f5e" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#cb-screen)"/>
+
+  <!-- Inside Screen: Split Battle Grid -->
+  <line x1="152" y1="28" x2="152" y2="168" stroke="#ffffff" stroke-width="2" stroke-dasharray="4,4" opacity="0.4"/>
+  <circle cx="100" cy="98" r="14" fill="#ef4444" opacity="0.3"/>
+  <circle cx="204" cy="98" r="14" fill="#0284c7" opacity="0.3"/>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#0a0a20"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D CLASHING ORBS and VS BADGE ================= -->
+  <!-- Impact Flash at Collision Center -->
+  <circle cx="175" cy="85" r="45" fill="#ffffff" opacity="0.25" filter="url(#cb-glow)"/>
+
+  <!-- Shadow on screen -->
+  <ellipse cx="130" cy="135" rx="30" ry="12" fill="#000000" opacity="0.7" filter="url(#cb-shadow)"/>
+  <ellipse cx="220" cy="135" rx="30" ry="12" fill="#000000" opacity="0.7" filter="url(#cb-shadow)"/>
+
+  <!-- 3D RED ORB lunging from left towards center -->
+  <g transform="translate(135, 82)" filter="url(#cb-shadow)">
+    <circle r="28" fill="url(#cb-orb-red)" stroke="#fca5a5" stroke-width="1.5"/>
+    <ellipse cx="-9" cy="-11" rx="10" ry="5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -9 -11)"/>
+    <!-- Spikes / Plasma Aura -->
+    <path d="M -28 0 L -38 -8 L -30 -14" fill="none" stroke="#ef4444" stroke-width="2.5" filter="url(#cb-glow)"/>
+    <path d="M -20 20 L -28 28 L -14 26" fill="none" stroke="#ef4444" stroke-width="2.5" filter="url(#cb-glow)"/>
+  </g>
+
+  <!-- 3D BLUE ORB lunging from right towards center -->
+  <g transform="translate(215, 82)" filter="url(#cb-shadow)">
+    <circle r="28" fill="url(#cb-orb-blue)" stroke="#bae6fd" stroke-width="1.5"/>
+    <ellipse cx="-9" cy="-11" rx="10" ry="5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -9 -11)"/>
+    <!-- Plasma Aura -->
+    <path d="M 28 0 L 38 -8 L 30 -14" fill="none" stroke="#38bdf8" stroke-width="2.5" filter="url(#cb-glow)"/>
+    <path d="M 20 20 L 28 28 L 14 26" fill="none" stroke="#38bdf8" stroke-width="2.5" filter="url(#cb-glow)"/>
+  </g>
+
+  <!-- Electric Lightning Arc between Orbs breaking out of phone -->
+  <path d="M 148 70 L 165 88 L 180 68 L 202 85" fill="none" stroke="#ffffff" stroke-width="3" filter="url(#cb-glow)"/>
+
+  <!-- 3D "VS" METALLIC BADGE Floating at Collision Point in Foreground -->
+  <g transform="translate(175, 85)" filter="url(#cb-shadow)">
+    <rect x="-18" y="-12" width="36" height="24" rx="6" fill="#1e1b4b" stroke="#ffffff" stroke-width="1.5"/>
+    <text x="0" y="6" fill="#facc15" font-family="system-ui, sans-serif" font-weight="900" font-size="14" text-anchor="middle" filter="url(#cb-glow)">VS</text>
+  </g>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="86" height="22" rx="6" fill="#141428" stroke="#f43f5e" stroke-width="1.2" opacity="0.95"/>
+    <text x="43" y="15" fill="#f43f5e" font-family="system-ui, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.5" text-anchor="middle">CHAIN BATTLE</text>
+  </g>
+</svg>

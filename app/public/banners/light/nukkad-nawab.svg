@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="nn-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfe0ff"/>
+      <stop offset="100%" stop-color="#ffe9bf"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#nn-bg)"/>
+  <rect x="30" y="118" width="260" height="14" rx="4" fill="#C98A5B"/>
+  <rect x="30" y="132" width="260" height="46" fill="#8A5A36"/>
+  <rect x="44" y="36" width="232" height="10" rx="3" fill="#8A5A36"/>
+  <g>
+    <rect x="58" y="56" width="34" height="46" rx="6" fill="#FF6B3D"/>
+    <rect x="102" y="64" width="30" height="38" rx="6" fill="#FFC83D"/>
+    <rect x="142" y="52" width="36" height="50" rx="6" fill="#5CC8FF"/>
+    <rect x="188" y="68" width="28" height="34" rx="6" fill="#FF8FB4"/>
+    <rect x="226" y="58" width="34" height="44" rx="6" fill="#9BE564"/>
+  </g>
+  <rect x="44" y="102" width="232" height="8" rx="3" fill="#8A5A36"/>
+  <circle cx="86" cy="150" r="13" fill="#FFC83D"/><circle cx="86" cy="150" r="8" fill="none" stroke="#B9750A" stroke-opacity="0.45" stroke-width="2"/>
+  <circle cx="122" cy="154" r="11" fill="#D7DEFF"/>
+  <rect x="190" y="140" width="70" height="30" rx="4" fill="#34D27B"/>
+  <text x="225" y="160" font-family="Space Grotesk, system-ui" font-weight="800" font-size="16" fill="#0C3B22" text-anchor="middle">100</text>
+</svg>

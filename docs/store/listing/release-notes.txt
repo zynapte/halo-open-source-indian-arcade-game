@@ -1,0 +1,6 @@
+What's new
+
+- Join a friend's room by scanning their QR code
+- Online leaderboards now show generated names
+- Privacy policy link in About
+- Bug fixes

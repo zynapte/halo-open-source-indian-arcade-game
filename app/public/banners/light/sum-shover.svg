@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="l-bbb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="50%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+
+    <radialGradient id="l-bbb-glow-gold" cx="45%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#F59E0B" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="l-bbb-glow-chest" cx="80%" cy="50%" r="45%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Block 3D Gradients -->
+    <linearGradient id="l-blk-gold-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="l-blk-gold-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <linearGradient id="l-blk-cyan-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="l-blk-cyan-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#0E7490"/>
+    </linearGradient>
+
+    <linearGradient id="l-chest-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="l-chest-side" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+
+    <filter id="l-bbb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="320" height="200" fill="url(#l-bbb-bg)"/>
+  <rect width="320" height="200" fill="url(#l-bbb-glow-gold)"/>
+  <rect width="320" height="200" fill="url(#l-bbb-glow-chest)"/>
+
+  <!-- Subtle Floor Grid -->
+  <g opacity="0.35" stroke="#CBD5E1" stroke-width="1">
+    <line x1="20" y1="140" x2="300" y2="140"/>
+    <line x1="20" y1="165" x2="300" y2="165"/>
+    <line x1="45" y1="120" x2="30" y2="185"/>
+    <line x1="100" y1="120" x2="90" y2="185"/>
+    <line x1="160" y1="120" x2="155" y2="185"/>
+    <line x1="220" y1="120" x2="225" y2="185"/>
+    <line x1="280" y1="120" x2="290" y2="185"/>
+  </g>
+
+  <!-- Floating Equation Blocks -->
+  <g filter="url(#l-bbb-shadow)">
+    <!-- Block '2' -->
+    <g transform="translate(68, 86)">
+      <rect x="0" y="6" width="34" height="34" rx="7" fill="url(#l-blk-gold-side)"/>
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#l-blk-gold-top)"/>
+      <text x="17" y="24" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="20" fill="#451A03" text-anchor="middle">2</text>
+    </g>
+
+    <!-- Block '+' -->
+    <g transform="translate(108, 86)">
+      <rect x="0" y="6" width="34" height="34" rx="7" fill="url(#l-blk-cyan-side)"/>
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#l-blk-cyan-top)"/>
+      <text x="17" y="24" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="20" fill="#082F49" text-anchor="middle">+</text>
+    </g>
+
+    <!-- Block '3' (Being pushed) -->
+    <g transform="translate(148, 86)">
+      <rect x="0" y="6" width="34" height="34" rx="7" fill="url(#l-blk-gold-side)"/>
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#l-blk-gold-top)"/>
+      <text x="17" y="24" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="20" fill="#451A03" text-anchor="middle">3</text>
+    </g>
+
+    <!-- Block '=' -->
+    <g transform="translate(188, 86)">
+      <rect x="0" y="6" width="34" height="34" rx="7" fill="url(#l-blk-cyan-side)"/>
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#l-blk-cyan-top)"/>
+      <text x="17" y="23" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="20" fill="#082F49" text-anchor="middle">=</text>
+    </g>
+
+    <!-- Block '5' -->
+    <g transform="translate(228, 86)">
+      <rect x="0" y="6" width="34" height="34" rx="7" fill="url(#l-blk-gold-side)"/>
+      <rect x="0" y="0" width="34" height="34" rx="7" fill="url(#l-blk-gold-top)"/>
+      <text x="17" y="24" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="20" fill="#451A03" text-anchor="middle">5</text>
+    </g>
+  </g>
+
+  <!-- Billy Character (Left side pushing right) -->
+  <g transform="translate(22, 78)" filter="url(#l-bbb-shadow)">
+    <!-- Body base/side -->
+    <rect x="0" y="8" width="38" height="42" rx="10" fill="#0284C7"/>
+    <!-- Body main -->
+    <rect x="0" y="0" width="38" height="42" rx="10" fill="#38BDF8"/>
+    <!-- Visor -->
+    <rect x="14" y="8" width="22" height="15" rx="5" fill="#FFFFFF"/>
+    <!-- Eye pupil -->
+    <ellipse cx="26" cy="15" rx="3.5" ry="4.5" fill="#0F172A"/>
+    <circle cx="28" cy="13" r="1.5" fill="#FFFFFF"/>
+    <!-- Push Hands -->
+    <circle cx="38" cy="24" r="5" fill="#FFFFFF"/>
+    <circle cx="38" cy="34" r="5" fill="#FFFFFF"/>
+    <!-- Little backpack / cap -->
+    <rect x="-4" y="10" width="6" height="18" rx="2" fill="#0369A1"/>
+  </g>
+
+  <!-- Emerald Goal Chest (Right side) -->
+  <g transform="translate(272, 84)" filter="url(#l-bbb-shadow)">
+    <!-- Base -->
+    <rect x="0" y="7" width="34" height="32" rx="6" fill="url(#l-chest-side)"/>
+    <rect x="0" y="0" width="34" height="32" rx="6" fill="url(#l-chest-top)"/>
+    <!-- Chest lid band -->
+    <path d="M 0 10 L 34 10 L 34 16 L 0 16 Z" fill="#FDE68A" opacity="0.9"/>
+    <!-- Gold Keyhole / Gem -->
+    <rect x="13" y="12" width="8" height="10" rx="3" fill="#D97706"/>
+    <circle cx="17" cy="16" r="2" fill="#78350F"/>
+    <!-- Star Glint -->
+    <polygon points="17,3 19,7 23,8 19,10 17,14 15,10 11,8 15,7" fill="#FFFFFF" opacity="0.95"/>
+  </g>
+
+  <!-- Floating Gold Dust & Math Sparks -->
+  <g fill="#D97706" opacity="0.65">
+    <circle cx="104" cy="74" r="2"/>
+    <circle cx="146" cy="68" r="2.5"/>
+    <circle cx="186" cy="78" r="1.8"/>
+    <circle cx="224" cy="70" r="2.2"/>
+    <circle cx="266" cy="76" r="3"/>
+  </g>
+
+  <!-- Header Title & Tagline -->
+  <text x="160" y="40" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="900" font-size="22" fill="#0F172A" text-anchor="middle" letter-spacing="-0.5">SUM SHOVER</text>
+  <text x="160" y="58" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="11" fill="#475569" text-anchor="middle" letter-spacing="1.5">BLOCK PUSHING ARITHMETIC VAULT</text>
+</svg>

@@ -1,0 +1,143 @@
+:root,
+[data-theme='dark'] {
+  /* Premium flat: deep navy, solid blue surfaces, no borders or heavy shadows. Green = go/on, gold = coins/rewards, blue = neutral, red = destructive. */
+  --color-bg: linear-gradient(180deg, #151b52 0%, #0e1340 100%);
+  --color-surface: #1c2463;
+  --color-surface-2: #252e7a;
+  --color-surface-3: #2f3990;
+  --color-border: transparent;
+  --color-text: #ffffff;
+  --color-text-muted: #aab2ea;
+  --color-accent: #ffd23f;
+  --color-accent-2: #ffd23f;
+  --color-gold: #f6bd2f;
+  --color-gold-light: #ffd466;
+  --color-gold-dark: #e0a21a;
+  --color-success: #34d27b;
+  --color-warning: #f6bd2f;
+  --color-danger: #ff5577;
+
+  /* Names kept so every component follows; all flat now. */
+  --gradient-gold: #f6bd2f;
+  --gradient-royal: #6b5cf0;
+  --gradient-surface: #1c2463;
+  --gradient-green: #2fcf6b;
+  --gradient-blue: #3b82f6;
+  --gradient-pink: #ff4f78;
+  --edge-gold: transparent;
+  --edge-green: transparent;
+  --edge-blue: transparent;
+  --edge-pink: transparent;
+  --edge-surface: transparent;
+  --lift: inset 0 0 0 0 transparent;
+  --shadow-1: 0 0 0 0 transparent;
+  --shadow-2: 0 16px 40px rgba(2, 4, 30, 0.5);
+  --glow-gold: 0 0 0 0 transparent;
+  --fill-1: rgba(255, 255, 255, 0.05);
+  --fill-2: rgba(255, 255, 255, 0.09);
+  --fill-3: rgba(255, 255, 255, 0.15);
+  --glass-bg: #1c2463;
+  --gradient-gold-text: #ffd23f;
+  --scrim: rgba(6, 8, 38, 0.76);
+}
+
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+
+  --font-display: 'Fredoka', 'Space Grotesk', system-ui, sans-serif;
+  --font-royal: 'Fredoka', 'Space Grotesk', system-ui, sans-serif;
+  --font-ui: 'Inter', system-ui, sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 40px;
+  --text-score: 64px;
+
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Delay between staggered entrances; looping ambient effects pause when motion is reduced. */
+  --stagger: 60ms;
+  --ambient: running;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+/* Daylight flat: pale blue-white world, white surfaces separated by tone, deep navy ink. */
+[data-theme='light'] {
+  --color-bg: #eef1fb;
+  --color-surface: #ffffff;
+  --color-surface-2: #f2f4fc;
+  --color-surface-3: #e3e8f7;
+  --color-border: transparent;
+  --color-text: #151a4f;
+  --color-text-muted: #5b64a8;
+  --color-accent: #e8890b;
+  --color-accent-2: #e8890b;
+  --color-gold: #e8890b;
+  --color-gold-light: #f6a623;
+  --color-gold-dark: #b45309;
+  --color-success: #12a150;
+  --color-warning: #d97706;
+  --color-danger: #e11d48;
+
+  --gradient-gold: #f6a623;
+  --gradient-royal: #6b5cf0;
+  --gradient-surface: #ffffff;
+  --gradient-green: #22b863;
+  --gradient-blue: #3b82f6;
+  --gradient-pink: #f43f6b;
+  --edge-gold: transparent;
+  --edge-green: transparent;
+  --edge-blue: transparent;
+  --edge-pink: transparent;
+  --edge-surface: transparent;
+  --lift: inset 0 0 0 0 transparent;
+  --shadow-1: 0 0 0 0 transparent;
+  --shadow-2: 0 16px 40px rgba(30, 40, 120, 0.18);
+  --glow-gold: 0 0 0 0 transparent;
+
+  --fill-1: rgba(21, 26, 79, 0.04);
+  --fill-2: rgba(21, 26, 79, 0.08);
+  --fill-3: rgba(21, 26, 79, 0.14);
+  --glass-bg: #ffffff;
+  --gradient-gold-text: #b45309;
+  --scrim: rgba(21, 26, 79, 0.45);
+}
+
+[data-reduce-motion='on'] {
+  --stagger: 0ms;
+  --ambient: paused;
+  --motion-fast: 0ms;
+  --motion-base: 0ms;
+  --motion-slow: 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reduce-motion='system'] {
+    --stagger: 0ms;
+    --ambient: paused;
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}

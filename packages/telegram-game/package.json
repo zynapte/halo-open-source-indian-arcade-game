@@ -1,0 +1,17 @@
+{
+  "name": "@halo/telegram-game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@halo/game-sdk": "workspace:*",
+    "@halo/platform-core": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

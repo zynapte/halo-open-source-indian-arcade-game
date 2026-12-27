@@ -1,0 +1,72 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  overscroll-behavior: none;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Side padding for screens: the normal gap on phones; on tablets it keeps content in a readable,
+   centred column while the background still fills the screen. */
+* {
+  --gutter: max(var(--space-4), calc((100% - 720px) / 2));
+}
+
+#app {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Titles use the royal display face; everything else stays Inter / Space Grotesk. */
+h1,
+h2 {
+  font-family: var(--font-royal);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* No outlines on controls: depth comes from fills and shadows, not borders. */
+button,
+input,
+select,
+textarea {
+  border: 0;
+}
+
+/* Right-to-Left (RTL) language support */
+[dir='rtl'] {
+  text-align: start;
+}
+
+[dir='rtl'] .chev,
+[dir='rtl'] .back-btn svg {
+  transform: scaleX(-1);
+}
+
+/* QR scanning: the camera preview is drawn behind the web view, so only the scanner overlay stays visible. */
+html.qr-scanning,
+html.qr-scanning body,
+html.qr-scanning #app {
+  background: transparent !important;
+}
+
+html.qr-scanning #app * {
+  visibility: hidden;
+}
+
+html.qr-scanning #app .qr-scanner,
+html.qr-scanning #app .qr-scanner * {
+  visibility: visible;
+}

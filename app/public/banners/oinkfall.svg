@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="of-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141a4d"/>
+      <stop offset="100%" stop-color="#2a1f6b"/>
+    </linearGradient>
+    <radialGradient id="of-coin" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFF3B0"/>
+      <stop offset="55%" stop-color="#FFC83D"/>
+      <stop offset="100%" stop-color="#E0900F"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#of-bg)"/>
+  <g fill="#FFFFFF" opacity="0.5">
+    <rect x="30" y="28" width="3" height="3"/><rect x="92" y="70" width="3" height="3"/>
+    <rect x="250" y="34" width="3" height="3"/><rect x="286" y="96" width="3" height="3"/>
+    <rect x="60" y="120" width="3" height="3"/>
+  </g>
+  <g>
+    <circle cx="96" cy="46" r="13" fill="url(#of-coin)"/><circle cx="96" cy="46" r="8.5" fill="none" stroke="#B9750A" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="178" cy="22" r="13" fill="url(#of-coin)"/><circle cx="178" cy="22" r="8.5" fill="none" stroke="#B9750A" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="238" cy="62" r="13" fill="url(#of-coin)"/><circle cx="238" cy="62" r="8.5" fill="none" stroke="#B9750A" stroke-opacity="0.45" stroke-width="2"/>
+    <circle cx="140" cy="84" r="11" fill="#D7DEFF"/><circle cx="140" cy="84" r="7" fill="none" stroke="#7B86C9" stroke-opacity="0.5" stroke-width="2"/>
+  </g>
+  <g transform="translate(190 52) rotate(18)">
+    <rect x="-3" y="2" width="6" height="26" rx="2" fill="#C9955A"/>
+    <rect x="-14" y="-12" width="28" height="15" rx="3" fill="#8A94C8"/>
+  </g>
+  <g transform="translate(160 150)">
+    <ellipse cx="0" cy="26" rx="52" ry="7" fill="#000000" opacity="0.22"/>
+    <ellipse cx="-24" cy="22" rx="9" ry="7" fill="#E5638D"/><ellipse cx="22" cy="22" rx="9" ry="7" fill="#E5638D"/>
+    <ellipse cx="-22" cy="-22" rx="10" ry="12" fill="#E5638D"/>
+    <ellipse cx="0" cy="0" rx="50" ry="34" fill="#FF8FB4"/>
+    <ellipse cx="48" cy="4" rx="13" ry="11" fill="#E5638D"/>
+    <ellipse cx="51" cy="4" rx="2" ry="3.4" fill="#7A1F44"/>
+    <circle cx="30" cy="-8" r="3.6" fill="#2A0F26"/>
+    <rect x="-12" y="-36" width="24" height="5" rx="2" fill="#7A1F44"/>
+  </g>
+</svg>

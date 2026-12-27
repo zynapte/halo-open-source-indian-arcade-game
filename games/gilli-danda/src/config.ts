@@ -1,0 +1,38 @@
+export const CONFIG = {
+  attempts: 3,
+  gravity: 9.8,
+  /** Height (m) at which the danda meets the gilli on its way down. */
+  hitHeight: 1.1,
+  tipMinQuality: 0.18,
+  tipSpeedBase: 4.2,
+  tipSpeedRange: 6.4,
+  /** Meter sweep period (ms) for each attempt: it gets quicker. */
+  meterPeriods: [1500, 1250, 1050],
+  hitWindowS: 0.38,
+  swingSpeedBase: 13,
+  swingSpeedRange: 21,
+  angleMid: 40,
+  /** Degrees added when swinging a full window too early (steeper) or too late (flatter). */
+  angleSwing: 22,
+  dragFactor: 0.78,
+  windMax: 4.5,
+  fielderCatchRadius: 2.4,
+  dandaLength: 0.6,
+  perfectBonus: 0.25,
+  perfectAt: 0.88,
+  nearScale: 70,
+  farMetres: 62,
+  resultMs: 2200,
+  colors: {
+    sky: '#16335A',
+    skyLow: '#E8A25B',
+    ground: '#5B3B20',
+    grass: '#3F7D3A',
+    text: '#FFF7E6',
+    muted: '#E2CFA8',
+    gold: '#FFC857',
+    good: '#34D399',
+    bad: '#FF5470',
+    wood: '#D9A066',
+  },
+};

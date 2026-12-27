@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <rect width="320" height="200" fill="#2A1B4D"/>
+  <g font-family="Space Grotesk, system-ui, sans-serif" font-weight="800" text-anchor="middle">
+    <rect x="58" y="22" width="40" height="40" rx="9" fill="#F4EEFF"/><text x="78" y="50" font-size="22" fill="#2A1B4D">6</text>
+    <text x="118" y="50" font-size="22" fill="#F4EEFF">+</text>
+    <rect x="138" y="22" width="40" height="40" rx="9" fill="#FFD166"/><text x="158" y="50" font-size="22" fill="#3B2A00">3</text>
+    <text x="198" y="50" font-size="22" fill="#A996D8">=</text>
+    <rect x="218" y="22" width="40" height="40" rx="9" fill="#F4EEFF"/><text x="238" y="50" font-size="22" fill="#2A1B4D">9</text>
+    <text x="78" y="86" font-size="22" fill="#F4EEFF">×</text>
+    <text x="158" y="86" font-size="22" fill="#F4EEFF">−</text>
+    <text x="238" y="86" font-size="22" fill="#F4EEFF" opacity="0.0">·</text>
+    <rect x="58" y="102" width="40" height="40" rx="9" fill="#F4EEFF" opacity="0.14"/>
+    <text x="118" y="130" font-size="22" fill="#F4EEFF">+</text>
+    <rect x="138" y="102" width="40" height="40" rx="9" fill="#F4EEFF"/><text x="158" y="130" font-size="22" fill="#2A1B4D">4</text>
+    <text x="198" y="130" font-size="22" fill="#A996D8">=</text>
+    <rect x="218" y="102" width="40" height="40" rx="9" fill="#FFD166"/><text x="238" y="130" font-size="22" fill="#3B2A00">8</text>
+    <text x="78" y="166" font-size="22" fill="#A996D8">=</text>
+    <text x="158" y="166" font-size="22" fill="#A996D8">=</text>
+    <rect x="58" y="172" width="40" height="22" rx="7" fill="#F4EEFF"/><text x="78" y="189" font-size="15" fill="#2A1B4D">18</text>
+    <rect x="138" y="172" width="40" height="22" rx="7" fill="#F4EEFF"/><text x="158" y="189" font-size="15" fill="#2A1B4D">12</text>
+  </g>
+</svg>

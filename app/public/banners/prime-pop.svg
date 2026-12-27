@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pp-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#02141c"/>
+      <stop offset="50%" stop-color="#052838"/>
+      <stop offset="100%" stop-color="#010e14"/>
+    </linearGradient>
+    <linearGradient id="pp-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e4963"/>
+      <stop offset="50%" stop-color="#06222e"/>
+      <stop offset="100%" stop-color="#145775"/>
+    </linearGradient>
+    <linearGradient id="pp-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0369a1"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <!-- 3D Iridescent Soap Bubble -->
+    <radialGradient id="pp-bubble-3d" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#a5f3fc"/>
+      <stop offset="60%" stop-color="#ec4899" stop-opacity="0.6"/>
+      <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </radialGradient>
+    <filter id="pp-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="pp-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#pp-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#pp-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#pp-phone-body)" stroke="#06b6d4" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#pp-screen)"/>
+
+  <!-- Inside Screen: Underwater Marine Rays -->
+  <path d="M48 28 L100 168 L140 168 L80 28 Z" fill="#ffffff" opacity="0.1"/>
+  <path d="M120 28 L180 168 L220 168 L150 28 Z" fill="#ffffff" opacity="0.08"/>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#02141c"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D BUBBLES and PRIMES ================= -->
+  <!-- Shadow on screen -->
+  <ellipse cx="190" cy="140" rx="42" ry="15" fill="#000000" opacity="0.75" filter="url(#pp-shadow)"/>
+
+  <!-- HERO 3D IRIDESCENT BUBBLE "7" (Center 185, 80) -->
+  <g transform="translate(185, 80)" filter="url(#pp-shadow)">
+    <!-- Base Transparent Iridescent Bubble Sphere -->
+    <circle r="34" fill="url(#pp-bubble-3d)" stroke="#ffffff" stroke-width="1.8" opacity="0.9"/>
+    <!-- Specular Crescent Glare -->
+    <path d="M -24 -14 A 28 28 0 0 1 16 -22" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="-12" cy="-14" rx="10" ry="5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -12 -14)"/>
+    <circle cx="2" cy="-20" r="2.5" fill="#ffffff"/>
+    <!-- Prime Number "7" floating inside bubble -->
+    <text x="0" y="11" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="28" text-anchor="middle" filter="url(#pp-glow)">7</text>
+  </g>
+
+  <!-- SECONDARY BUBBLE "3" Popping Top-Right Border with Water Spray -->
+  <g transform="translate(255, 52)" filter="url(#pp-shadow)">
+    <circle r="22" fill="url(#pp-bubble-3d)" stroke="#ffffff" stroke-width="1.5" opacity="0.9"/>
+    <ellipse cx="-7" cy="-9" rx="7" ry="3.5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -7 -9)"/>
+    <text x="0" y="8" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="20" text-anchor="middle" filter="url(#pp-glow)">3</text>
+  </g>
+
+  <!-- SECONDARY BUBBLE "5" at Bottom-Left -->
+  <g transform="translate(115, 118)" filter="url(#pp-shadow)">
+    <circle r="19" fill="url(#pp-bubble-3d)" stroke="#ffffff" stroke-width="1.2" opacity="0.9"/>
+    <ellipse cx="-6" cy="-7" rx="6" ry="3" fill="#ffffff" opacity="0.9" transform="rotate(-30 -6 -7)"/>
+    <text x="0" y="7" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="17" text-anchor="middle" filter="url(#pp-glow)">5</text>
+  </g>
+
+  <!-- Popping Water Splash Droplets in Foreground -->
+  <circle cx="230" cy="25" r="3" fill="#ffffff" filter="url(#pp-glow)"/>
+  <circle cx="280" cy="40" r="2.5" fill="#a5f3fc"/>
+  <circle cx="240" cy="115" r="4" fill="#ffffff" filter="url(#pp-glow)"/>
+  <circle cx="145" cy="50" r="2.5" fill="#a5f3fc"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="76" height="22" rx="6" fill="#06222e" stroke="#06b6d4" stroke-width="1.2" opacity="0.95"/>
+    <text x="38" y="15" fill="#06b6d4" font-family="system-ui, sans-serif" font-weight="900" font-size="10" letter-spacing="0.5" text-anchor="middle">PRIME POP</text>
+  </g>
+</svg>

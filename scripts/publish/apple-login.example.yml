@@ -1,0 +1,56 @@
+# Sign in with Apple: credentials and setup steps for Nukkad Arcade.
+#
+#   cp scripts/publish/apple-login.example.yml scripts/publish/apple-login.yml   # then fill it in
+#   pnpm apple:login check     # validates this file, the .p8 key and the iOS project wiring
+#   pnpm apple:login secret    # prints the client-secret JWT Firebase asks for (web / Android flow only)
+#
+# The real apple-login.yml is git-ignored (this whole folder is). Only this example is committed.
+# Paths may use ${PUBLISH_DIR}, which is this folder.
+#
+# What the app needs:
+#   iOS (native sheet):  the capability + entitlement (already in the project) and Firebase's Apple provider ON.
+#                        No key or secret is used at runtime.
+#   Android / web:       would also need the Services ID, key and secret below. Nukkad Arcade uses Google on Android, so these
+#                        are optional today; fill them in if you ever add Apple on Android.
+#
+# --- SETUP STEPS -------------------------------------------------------------------------------------------------
+# 1. developer.apple.com > Certificates, Identifiers & Profiles > Identifiers > App IDs > com.zynapte.halo >
+#    tick "Sign in with Apple" > Save. (Edit the App ID, not a new one.)
+# 2. Profiles: regenerate the App Store provisioning profile for com.zynapte.halo so it carries the capability, and put
+#    it in scripts/publish/apple/profiles/. An old profile makes the build fail with "entitlement not in profile".
+# 3. Firebase console > Authentication > Sign-in method > Apple > Enable > Save.
+#    iOS only: leave Services ID, team, key and secret empty. (Fill them from this file only for Android/web.)
+# 4. Firebase console > Project settings > Your apps: add the iOS app (bundle id below) and download
+#    GoogleService-Info.plist into src-tauri/gen/apple/halo_iOS/ (git-ignored).
+# 5. Only for Android/web: Identifiers > Services IDs > + > id below > tick "Sign in with Apple" > Configure:
+#    primary App ID = com.zynapte.halo, domain = <firebase project>.firebaseapp.com,
+#    return URL = https://<firebase project>.firebaseapp.com/__/auth/handler.
+#    Then Keys > + > tick "Sign in with Apple" > Configure (primary App ID) > download the .p8 once.
+#    Note: this is a different key from the App Store Connect API key (AuthKey_*.p8) used for publishing.
+# 6. Fill in this file, run `pnpm apple:login check`, then `pnpm ios:release`.
+# 7. Test on a real device signed into an Apple ID: Settings > Account > Sign in with Apple. The simulator works too
+#    once you are signed into iCloud in it.
+# 8. App Review rule 4.8: an app that offers Google sign-in must also offer Sign in with Apple. Nukkad Arcade's account card shows
+#    the Apple button on iOS (native bridge reports "apple").
+# -----------------------------------------------------------------------------------------------------------------
+
+# Must match src-tauri/tauri.conf.json "identifier" and scripts/publish/apple/Appfile.
+bundle_id: com.zynapte.halo
+
+# developer.apple.com > Membership details > Team ID (10 characters).
+team_id: ''
+
+# Android/web only. Reverse-DNS id of the Services ID created in step 5.
+services_id: com.zynapte.halo.signin
+
+# Android/web only. The 10-character Key ID of the "Sign in with Apple" key (step 5).
+key_id: ''
+
+# Android/web only. Path to that key's .p8 file.
+private_key_path: ${PUBLISH_DIR}/apple/AuthKey_SIGNIN_KEYID.p8
+
+# Android/web only. Seconds the generated client secret stays valid (Apple allows at most 15777000, ~6 months).
+secret_ttl_seconds: 15777000
+
+# Firebase project id (Firebase console > Project settings), used in the redirect URL the check prints.
+firebase_project_id: ''

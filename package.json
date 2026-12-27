@@ -1,0 +1,72 @@
+{
+  "name": "halo-root",
+  "description": "Nukkad Arcade: open-source Indian arcade game collection with 30+ offline games, built with Tauri, Svelte and TypeScript.",
+  "keywords": [
+    "indian-arcade-game",
+    "arcade-game",
+    "offline-games",
+    "casual-games",
+    "puzzle-game",
+    "mobile-game",
+    "android-game",
+    "tauri",
+    "svelte",
+    "typescript"
+  ],
+  "homepage": "https://github.com/zynapte/halo-open-source-indian-arcade-game#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zynapte/halo-open-source-indian-arcade-game.git"
+  },
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@11.12.0",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "pnpm --filter app dev",
+    "dev:game": "node tools/dev-game.mjs",
+    "new:game": "node tools/new-game.mjs",
+    "tauri": "tauri",
+    "lint": "NODE_OPTIONS=\"--max-old-space-size=6144\" eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test && pnpm test:tools",
+    "check:boundaries": "node tools/check-boundaries.mjs",
+    "check:licenses": "node tools/check-licenses.mjs",
+    "android:dev": "./scripts/android-dev.sh",
+    "android:aab": "tauri android build --aab",
+    "android:release": "./scripts/android-release.sh",
+    "ios:release": "./scripts/ios-release.sh",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm check:boundaries && pnpm check:licenses",
+    "test:tools": "vitest run --dir tools",
+    "icons": "node scripts/gen-icons.mjs",
+    "apple:login": "node scripts/apple-login.mjs",
+    "check:size": "node tools/check-size.mjs",
+    "android:install": "./scripts/android-release.sh",
+    "ship": "./scripts/ship.sh",
+    "play:release": "./scripts/play-release.sh",
+    "android:bundle": "./scripts/android-bundle.sh",
+    "android:debug": "./scripts/android-debug.sh",
+    "build:playable": "node tools/build-platform.mjs youtube",
+    "build:platform": "node tools/build-platform.mjs",
+    "build:telegram": "node tools/build-platform.mjs telegram",
+    "build:facebook": "node tools/build-platform.mjs facebook",
+    "ios:testflight": "./scripts/ios-testflight.sh"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-svelte": "^2.46.1",
+    "license-checker-rseidelsohn": "^4.4.2",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.10.2",
+    "prettier-plugin-svelte": "^3.5.2",
+    "simple-git-hooks": "^2.14.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
+  }
+}

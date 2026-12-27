@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cr-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#02140d"/>
+      <stop offset="50%" stop-color="#062e1c"/>
+      <stop offset="100%" stop-color="#010d08"/>
+    </linearGradient>
+    <linearGradient id="cr-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#144d32"/>
+      <stop offset="50%" stop-color="#092417"/>
+      <stop offset="100%" stop-color="#1c5c3d"/>
+    </linearGradient>
+    <linearGradient id="cr-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#052014"/>
+      <stop offset="100%" stop-color="#0d3b26"/>
+    </linearGradient>
+    <!-- 3D Radioactive Green Atomic Sphere -->
+    <radialGradient id="cr-atom-green" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#4ade80"/>
+      <stop offset="65%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#052e16"/>
+    </radialGradient>
+    <!-- Exploding Red Critical Core -->
+    <radialGradient id="cr-atom-red" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#f87171"/>
+      <stop offset="65%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </radialGradient>
+    <filter id="cr-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="cr-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#cr-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#cr-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#cr-phone-body)" stroke="#22c55e" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#cr-screen)"/>
+
+  <!-- Inside Screen: Hexagonal / Grid Matrix Nodes -->
+  <g stroke="#22c55e" stroke-opacity="0.2" stroke-width="1.2">
+    <circle cx="80" cy="65" r="16" fill="none"/>
+    <circle cx="120" cy="65" r="16" fill="none"/>
+    <circle cx="80" cy="105" r="16" fill="none"/>
+    <circle cx="120" cy="105" r="16" fill="none"/>
+  </g>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#02140d"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D ATOMIC FISSION ================= -->
+  <!-- Shockwave Expanding OUT past phone boundary -->
+  <ellipse cx="195" cy="90" rx="65" ry="32" fill="none" stroke="#4ade80" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.8" filter="url(#cr-glow)"/>
+  <ellipse cx="195" cy="90" rx="45" ry="22" fill="#22c55e" opacity="0.2" filter="url(#cr-glow)"/>
+
+  <!-- Deep Floating Shadow on Glass -->
+  <ellipse cx="195" cy="140" rx="42" ry="14" fill="#000000" opacity="0.8" filter="url(#cr-shadow)"/>
+  <ellipse cx="255" cy="65" rx="18" ry="8" fill="#000000" opacity="0.6" filter="url(#cr-shadow)"/>
+  <ellipse cx="130" cy="120" rx="20" ry="8" fill="#000000" opacity="0.6" filter="url(#cr-shadow)"/>
+
+  <!-- HERO 3D CRITICAL ATOM SPHERE (Center 195, 85) -->
+  <g transform="translate(195, 85)" filter="url(#cr-shadow)">
+    <!-- Orbital Electron Rings in 3D Perspective -->
+    <ellipse cx="0" cy="0" rx="38" ry="14" fill="none" stroke="#86efac" stroke-width="2" transform="rotate(-30)" opacity="0.75"/>
+    <ellipse cx="0" cy="0" rx="38" ry="14" fill="none" stroke="#86efac" stroke-width="2" transform="rotate(30)" opacity="0.75"/>
+    <!-- Nucleus Sphere -->
+    <circle r="30" fill="url(#cr-atom-green)" stroke="#86efac" stroke-width="1.8"/>
+    <!-- Specular Glare -->
+    <ellipse cx="-10" cy="-12" rx="11" ry="5.5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -10 -12)"/>
+    <circle cx="2" cy="-17" r="2.8" fill="#ffffff"/>
+  </g>
+
+  <!-- SPLIT ORB 1: Red Critical Nucleus flying top-right beyond phone rim -->
+  <g transform="translate(255, 52)" filter="url(#cr-shadow)">
+    <circle r="20" fill="url(#cr-atom-red)" stroke="#fca5a5" stroke-width="1.5"/>
+    <ellipse cx="-7" cy="-7" rx="7" ry="3.5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -7 -7)"/>
+  </g>
+
+  <!-- SPLIT ORB 2: Green Satellite Orb at bottom-left -->
+  <g transform="translate(132, 115)" filter="url(#cr-shadow)">
+    <circle r="18" fill="url(#cr-atom-green)" stroke="#86efac" stroke-width="1.2"/>
+    <ellipse cx="-6" cy="-6" rx="6" ry="3" fill="#ffffff" opacity="0.9" transform="rotate(-30 -6 -6)"/>
+  </g>
+
+  <!-- Energy Sparks in 3D Foreground -->
+  <circle cx="150" cy="50" r="3" fill="#ffffff" filter="url(#cr-glow)"/>
+  <circle cx="265" cy="110" r="3" fill="#4ade80" filter="url(#cr-glow)"/>
+  <circle cx="170" cy="135" r="2.5" fill="#86efac"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="88" height="22" rx="6" fill="#092417" stroke="#22c55e" stroke-width="1.2" opacity="0.95"/>
+    <text x="44" y="15" fill="#22c55e" font-family="system-ui, sans-serif" font-weight="900" font-size="9.5" letter-spacing="0.5" text-anchor="middle">CHAIN REACTION</text>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`brick-breaker golden run (Standard) > matches the recorded Standard behaviour 1`] = `
+{
+  "balls": 1,
+  "bricks": 24,
+  "eventCount": 3,
+  "firstEvents": [
+    "brick_broken",
+    "powerup_spawned",
+    "ball_lost",
+  ],
+  "lives": 2,
+  "score": 100,
+  "status": "ready",
+}
+`;

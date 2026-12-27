@@ -1,0 +1,179 @@
+/* Launcher light theme styling & contrast enhancements */
+
+[data-theme='light'] .launcher-screen {
+  background: var(--color-bg);
+}
+
+[data-theme='light'] .brand-badge {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 2px 10px rgba(108, 71, 255, 0.08),
+    0 0 0 1px rgba(20, 14, 45, 0.06);
+}
+
+[data-theme='light'] .orb {
+  opacity: 0.08;
+  filter: blur(80px);
+}
+
+[data-theme='light'] .profile-chip {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme='light'] .lvl-badge {
+  color: color-mix(in srgb, var(--tier-color, var(--color-text)) 75%, #120d2b);
+}
+
+[data-theme='light'] .streak:not(.cold) {
+  background: rgba(217, 119, 6, 0.1);
+  color: #c2410c;
+}
+
+[data-theme='light'] .streak.risk {
+  background: rgba(225, 29, 72, 0.1);
+  color: #be123c;
+}
+
+[data-theme='light'] .tier {
+  color: color-mix(in srgb, var(--tier-color) 70%, #120d2b);
+  text-shadow: none;
+}
+
+[data-theme='light'] .medal {
+  background: var(--color-surface-2);
+  box-shadow: 0 0 0 1px rgba(20, 14, 45, 0.08);
+}
+
+[data-theme='light'] .track {
+  background: var(--color-surface-2);
+}
+
+[data-theme='light'] .fill {
+  background: var(--tier-color);
+}
+
+[data-theme='light'] .daily-card {
+  background: #ffffff;
+  box-shadow: var(--shadow-1);
+}
+
+[data-theme='light'] .daily-card .title {
+  color: #1a0f00;
+  text-shadow: none;
+}
+
+[data-theme='light'] .daily-card .banner-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+}
+
+[data-theme='light'] .daily-card .banner-img.loaded {
+  opacity: 0.85;
+}
+
+[data-theme='light'] .seed-badge {
+  background: rgba(217, 119, 6, 0.12);
+  color: #b45309;
+}
+
+[data-theme='light'] .ranked-pill {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+}
+
+[data-theme='light'] .halo-logo .pillar {
+  fill: #1e1540;
+}
+
+[data-theme='light'] .halo-logo .flare {
+  fill: #7c3aed;
+}
+
+[data-theme='light'] .halo-logo {
+  filter: drop-shadow(0 1px 4px rgba(108, 71, 255, 0.25));
+}
+
+[data-theme='light'] .bonus {
+  background: rgba(217, 119, 6, 0.08);
+  color: #b45309;
+}
+
+[data-theme='light'] .bonus.ready {
+  background: rgba(217, 119, 6, 0.14);
+  box-shadow: 0 0 16px rgba(217, 119, 6, 0.25);
+}
+
+[data-theme='light'] .count-pill {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+[data-theme='light'] .game-card {
+  background: #ffffff;
+  box-shadow:
+    0 4px 14px rgba(20, 14, 45, 0.06),
+    0 1px 3px rgba(20, 14, 45, 0.04);
+}
+
+[data-theme='light'] .cover {
+  background: color-mix(in srgb, var(--card-accent) 14%, #f1f3f9);
+}
+
+[data-theme='light'] .banner-overlay {
+  background: none;
+}
+
+[data-theme='light'] .game-card:hover:not(.coming-soon) {
+  box-shadow:
+    0 10px 26px rgba(20, 14, 45, 0.1),
+    0 2px 8px color-mix(in srgb, var(--card-accent) 25%, transparent);
+}
+
+[data-theme='light'] .best-pill {
+  background: rgba(217, 119, 6, 0.09);
+  color: #92400e;
+}
+
+[data-theme='light'] .chip {
+  color: color-mix(in srgb, var(--tier-color, var(--color-text)) 75%, #120d2b);
+}
+
+/* RTL (Right-to-Left) launcher layout support */
+[dir='rtl'] .daily-card {
+  text-align: start;
+}
+
+[dir='rtl'] .banner-gradient {
+  background: linear-gradient(
+    270deg,
+    rgba(15, 18, 36, 0.95) 0%,
+    rgba(15, 18, 36, 0.7) 45%,
+    rgba(15, 18, 36, 0.4) 100%
+  );
+}
+
+[data-theme='light'][dir='rtl'] .daily-card .banner-gradient,
+[dir='rtl'] [data-theme='light'] .daily-card .banner-gradient {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.72) 45%,
+    rgba(255, 255, 255, 0.15) 100%
+  );
+}
+
+[dir='rtl'] .daily-card .banner-img {
+  object-position: 70% center;
+}
+
+[dir='rtl'] .level-banner .chev {
+  transform: scaleX(-1);
+}
+
+[dir='rtl'] .badge-soon {
+  right: auto;
+  left: var(--space-2);
+}

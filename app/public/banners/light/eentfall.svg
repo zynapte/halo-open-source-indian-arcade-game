@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tt-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="50%" stop-color="#ede9fe"/>
+      <stop offset="100%" stop-color="#ddd6fe"/>
+    </linearGradient>
+    <linearGradient id="tt-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="75%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="tt-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080718"/>
+      <stop offset="100%" stop-color="#161233"/>
+    </linearGradient>
+    <!-- 3D Bevel Block Cyan (I-piece) -->
+    <linearGradient id="tt-cyan-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3b49c"/><stop offset="100%" stop-color="#b8502f"/></linearGradient>
+    <linearGradient id="tt-cyan-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9c3f22"/><stop offset="100%" stop-color="#5a2211"/></linearGradient>
+    <!-- 3D Bevel Block Purple (T-piece) -->
+    <linearGradient id="tt-purple-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fbe2a6"/><stop offset="100%" stop-color="#d08f0e"/></linearGradient>
+    <linearGradient id="tt-purple-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b57908"/><stop offset="100%" stop-color="#6e4a05"/></linearGradient>
+    <!-- 3D Bevel Block Orange (L-piece) -->
+    <linearGradient id="tt-orange-top" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#cfe8f7"/><stop offset="100%" stop-color="#2c7fb0"/></linearGradient>
+    <linearGradient id="tt-orange-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f6590"/><stop offset="100%" stop-color="#0f3a56"/></linearGradient>
+    <filter id="tt-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#5b21b6" flood-opacity="0.22"/>
+    </filter>
+    <filter id="tt-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#tt-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#tt-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#tt-phone-body)" stroke="#a855f7" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#tt-screen)"/>
+
+  <!-- Inside Screen: Matrix Grid with Stacked Ghost Blocks -->
+  <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="1">
+    <line x1="80" y1="28" x2="80" y2="168"/><line x1="110" y1="28" x2="110" y2="168"/><line x1="140" y1="28" x2="140" y2="168"/>
+    <line x1="48" y1="70" x2="256" y2="70"/><line x1="48" y1="110" x2="256" y2="110"/><line x1="48" y1="140" x2="256" y2="140"/>
+  </g>
+  <rect x="80" y="140" width="28" height="26" fill="#b83272" opacity="0.3"/>
+  <rect x="108" y="140" width="28" height="26" fill="#1b8a78" opacity="0.3"/>
+
+  <!-- Glass Glare and Notch -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D TETROMINOES ================= -->
+  <!-- Deep Floating Shadow on Glass and Bezel -->
+  <polygon points="140,140 230,120 270,145 180,165" fill="#000000" opacity="0.75" filter="url(#tt-shadow)"/>
+  <ellipse cx="105" cy="115" rx="30" ry="12" fill="#000000" opacity="0.6" filter="url(#tt-shadow)"/>
+
+  <!-- POPPING OUT 1: 3D Purple T-Piece Floating in Perspective (Center 185, 75) -->
+  <g transform="translate(185, 75) rotate(-14)" filter="url(#tt-shadow)">
+    <!-- Base block helper macros as 3D cubes -->
+    <!-- Center block -->
+    <g transform="translate(0, 0)">
+      <polygon points="0,-16 16,-8 0,0 -16,-8" fill="url(#tt-purple-top)"/>
+      <polygon points="-16,-8 0,0 0,16 -16,8" fill="url(#tt-purple-side)"/>
+      <polygon points="0,0 16,-8 16,8 0,16" fill="#6e4a05"/>
+      <polyline points="-16,-8 0,0 16,-8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+    </g>
+    <!-- Top block -->
+    <g transform="translate(0, -16)">
+      <polygon points="0,-16 16,-8 0,0 -16,-8" fill="url(#tt-purple-top)"/>
+      <polygon points="-16,-8 0,0 0,16 -16,8" fill="url(#tt-purple-side)"/>
+      <polygon points="0,0 16,-8 16,8 0,16" fill="#6e4a05"/>
+      <polyline points="-16,-8 0,0 16,-8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+    </g>
+    <!-- Left arm -->
+    <g transform="translate(-16, 8)">
+      <polygon points="0,-16 16,-8 0,0 -16,-8" fill="url(#tt-purple-top)"/>
+      <polygon points="-16,-8 0,0 0,16 -16,8" fill="url(#tt-purple-side)"/>
+      <polygon points="0,0 16,-8 16,8 0,16" fill="#6e4a05"/>
+      <polyline points="-16,-8 0,0 16,-8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+    </g>
+    <!-- Right arm -->
+    <g transform="translate(16, -8)">
+      <polygon points="0,-16 16,-8 0,0 -16,-8" fill="url(#tt-purple-top)"/>
+      <polygon points="-16,-8 0,0 0,16 -16,8" fill="url(#tt-purple-side)"/>
+      <polygon points="0,0 16,-8 16,8 0,16" fill="#6e4a05"/>
+      <polyline points="-16,-8 0,0 16,-8" fill="none" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- POPPING OUT 2: 3D Cyan I-Piece Breaking Across Top-Right Phone Border -->
+  <g transform="translate(235, 45) rotate(32)" filter="url(#tt-shadow)">
+    <!-- 4 vertical 3D blocks -->
+    <rect x="-10" y="-38" width="20" height="76" rx="5" fill="url(#tt-cyan-top)" stroke="#9c3f22" stroke-width="1.5"/>
+    <rect x="-8" y="-36" width="16" height="16" rx="3" fill="#f3b49c" opacity="0.7"/>
+    <rect x="-8" y="-17" width="16" height="16" rx="3" fill="#f3b49c" opacity="0.7"/>
+    <rect x="-8" y="2" width="16" height="16" rx="3" fill="#f3b49c" opacity="0.7"/>
+    <rect x="-8" y="21" width="16" height="16" rx="3" fill="#f3b49c" opacity="0.7"/>
+    <line x1="-10" y1="-38" x2="10" y2="-38" stroke="#ffffff" stroke-width="3" filter="url(#tt-glow)"/>
+  </g>
+
+  <!-- POPPING OUT 3: 3D Orange L-Piece at Bottom Left -->
+  <g transform="translate(98, 125) rotate(15)" filter="url(#tt-shadow)">
+    <rect x="-12" y="-20" width="24" height="40" rx="4" fill="url(#tt-orange-top)" stroke="#c2410c" stroke-width="1.2"/>
+    <rect x="12" y="0" width="20" height="20" rx="4" fill="url(#tt-orange-top)" stroke="#c2410c" stroke-width="1.2"/>
+    <polyline points="-12,-20 12,-20 12,0 32,0" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+  </g>
+
+  <!-- Neon Grid Burst Particles -->
+  <circle cx="140" cy="50" r="3" fill="#a855f7" filter="url(#tt-glow)"/>
+  <circle cx="270" cy="95" r="2.5" fill="#b8502f" filter="url(#tt-glow)"/>
+  <circle cx="160" cy="135" r="3.5" fill="#2c7fb0" filter="url(#tt-glow)"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="92" height="22" rx="6" fill="#ffffff" stroke="#9333ea" stroke-width="1.2" opacity="0.95"/>
+    <text x="46" y="15" fill="#581c87" font-family="system-ui, sans-serif" font-weight="900" font-size="11" letter-spacing="1" text-anchor="middle">EENTFALL</text>
+  </g>
+</svg>

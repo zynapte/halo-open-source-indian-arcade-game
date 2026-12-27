@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="tt-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141a4d"/>
+      <stop offset="100%" stop-color="#1f2a7a"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="200" fill="url(#tt-bg)"/>
+  <rect x="86" y="30" width="148" height="140" rx="14" fill="#2f3990"/>
+  <rect x="98" y="42" width="124" height="116" rx="10" fill="#252e7a"/>
+  <circle cx="160" cy="100" r="30" fill="#F6BD2F"/>
+  <circle cx="160" cy="100" r="20" fill="#252e7a"/>
+  <rect x="156" y="70" width="8" height="60" rx="3" fill="#F6BD2F"/>
+  <rect x="130" y="96" width="60" height="8" rx="3" fill="#F6BD2F"/>
+  <rect x="226" y="86" width="14" height="28" rx="4" fill="#B4BCFF"/>
+  <rect x="50" y="130" width="46" height="28" rx="6" fill="#34D27B"/>
+  <text x="73" y="150" font-family="Space Grotesk, system-ui" font-weight="800" font-size="15" fill="#0C3B22" text-anchor="middle">OK</text>
+  <rect x="226" y="140" width="46" height="28" rx="6" fill="#FF5577"/>
+  <text x="249" y="160" font-family="Space Grotesk, system-ui" font-weight="800" font-size="15" fill="#FFFFFF" text-anchor="middle">NO</text>
+</svg>

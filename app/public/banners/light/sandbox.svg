@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sb-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="50%" stop-color="#fef9c3"/>
+      <stop offset="100%" stop-color="#fef08a"/>
+    </linearGradient>
+    <linearGradient id="sb-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="75%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="sb-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2b48"/>
+      <stop offset="100%" stop-color="#1e4d7d"/>
+    </linearGradient>
+    <!-- 3D Neon Lab Liquid -->
+    <linearGradient id="sb-liquid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="50%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <!-- 3D Brass Gear Cog -->
+    <radialGradient id="sb-gear" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="35%" stop-color="#f59e0b"/>
+      <stop offset="75%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </radialGradient>
+    <filter id="sb-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#854d0e" flood-opacity="0.22"/>
+    </filter>
+    <filter id="sb-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#sb-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#sb-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#sb-phone-body)" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#sb-screen)"/>
+
+  <!-- Inside Screen: Technical Blueprint Grid -->
+  <g stroke="#38bdf8" stroke-opacity="0.15" stroke-width="1">
+    <line x1="80" y1="28" x2="80" y2="168"/><line x1="120" y1="28" x2="120" y2="168"/><line x1="160" y1="28" x2="160" y2="168"/>
+    <line x1="48" y1="70" x2="256" y2="70"/><line x1="48" y1="110" x2="256" y2="110"/>
+  </g>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D FLASK and GEAR COGS ================= -->
+  <!-- Shadow on screen -->
+  <ellipse cx="185" cy="140" rx="46" ry="16" fill="#000000" opacity="0.75" filter="url(#sb-shadow)"/>
+  <ellipse cx="115" cy="130" rx="26" ry="10" fill="#000000" opacity="0.6" filter="url(#sb-shadow)"/>
+
+  <!-- 3D BRASS GEAR COG Hovering on Left -->
+  <g transform="translate(115, 95) rotate(24)" filter="url(#sb-shadow)">
+    <circle r="22" fill="url(#sb-gear)"/>
+    <!-- Cog teeth -->
+    <rect x="-4" y="-28" width="8" height="8" rx="2" fill="url(#sb-gear)"/>
+    <rect x="-4" y="20" width="8" height="8" rx="2" fill="url(#sb-gear)"/>
+    <rect x="-28" y="-4" width="8" height="8" rx="2" fill="url(#sb-gear)"/>
+    <rect x="20" y="-4" width="8" height="8" rx="2" fill="url(#sb-gear)"/>
+    <!-- Center Hole -->
+    <circle r="8" fill="#0f2b48" stroke="#f59e0b" stroke-width="1.5"/>
+  </g>
+
+  <!-- HERO 3D ERLENMEYER FLASK (Bursting forward with glowing liquid) -->
+  <g transform="translate(195, 82)" filter="url(#sb-shadow)">
+    <!-- Flask Glass Body -->
+    <path d="M -10 -42 L 10 -42 L 10 -15 L 34 26 C 36 30, 32 36, 26 36 L -26 36 C -32 36, -36 30, -34 26 L -10 -15 Z" fill="#ffffff" fill-opacity="0.15" stroke="#bae6fd" stroke-width="2"/>
+    <!-- Flask Rim -->
+    <ellipse cx="0" cy="-42" rx="12" ry="4" fill="#bae6fd" stroke="#ffffff" stroke-width="1"/>
+    <!-- Glowing Neon Liquid inside flask -->
+    <path d="M -18 4 L 18 4 L 32 26 C 34 30, 30 34, 24 34 L -24 34 C -30 34, -34 30, -32 26 Z" fill="url(#sb-liquid)" filter="url(#sb-glow)"/>
+    <!-- Liquid Surface Meniscus -->
+    <ellipse cx="0" cy="4" rx="18" ry="4" fill="#a7f3d0"/>
+    <!-- Glass Specular Highlight Curve -->
+    <path d="M -30 26 L -8 -15 L -8 -38" fill="none" stroke="#ffffff" stroke-width="2.5" opacity="0.8"/>
+  </g>
+
+  <!-- Bubbling Liquid Droplets floating out into mid-air -->
+  <circle cx="195" cy="65" r="3.5" fill="#a7f3d0" filter="url(#sb-glow)"/>
+  <circle cx="185" cy="48" r="2.5" fill="#ffffff"/>
+  <circle cx="205" cy="35" r="4" fill="#10b981" filter="url(#sb-glow)"/>
+  <circle cx="255" cy="75" r="3" fill="#38bdf8" filter="url(#sb-glow)"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="72" height="22" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="1.2" opacity="0.95"/>
+    <text x="36" y="15" fill="#0369a1" font-family="system-ui, sans-serif" font-weight="900" font-size="10" letter-spacing="0.5" text-anchor="middle">SANDBOX</text>
+  </g>
+</svg>

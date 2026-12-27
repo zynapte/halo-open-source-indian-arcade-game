@@ -1,0 +1,18 @@
+{
+  "name": "@halo/youtube-playable",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Wraps a single game as a YouTube Playable. Built by `pnpm build:platform youtube`.",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@halo/game-sdk": "workspace:*",
+    "@halo/platform-core": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^6.4.6"
+  }
+}

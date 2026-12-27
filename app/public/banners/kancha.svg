@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="kc-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c120c"/>
+      <stop offset="50%" stop-color="#2d1b0d"/>
+      <stop offset="100%" stop-color="#0f0905"/>
+    </linearGradient>
+    <linearGradient id="kc-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3d2a1d"/>
+      <stop offset="50%" stop-color="#1f140c"/>
+      <stop offset="100%" stop-color="#4a3322"/>
+    </linearGradient>
+    <linearGradient id="kc-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#451a03"/>
+      <stop offset="50%" stop-color="#78350f"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <!-- 3D Glass Striker Marble Gradients -->
+    <radialGradient id="kc-glass-sphere" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#a7f3d0"/>
+      <stop offset="50%" stop-color="#059669"/>
+      <stop offset="85%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </radialGradient>
+    <!-- Internal Cat-Eye Swirl Gradient -->
+    <linearGradient id="kc-swirl-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <!-- Blue Glass Marble -->
+    <radialGradient id="kc-glass-blue" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="25%" stop-color="#38bdf8"/>
+      <stop offset="65%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#082f49"/>
+    </radialGradient>
+    <!-- Amber Marble -->
+    <radialGradient id="kc-glass-amber" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </radialGradient>
+    <filter id="kc-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="kc-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#kc-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#kc-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#kc-phone-body)" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#kc-screen)"/>
+
+  <!-- Inside Screen: Chalk Circle Arena on Earth -->
+  <ellipse cx="145" cy="98" rx="75" ry="38" fill="none" stroke="#fef3c7" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.6"/>
+  <ellipse cx="145" cy="98" rx="20" ry="10" fill="#291404" opacity="0.5"/>
+  <!-- Target Marbles resting inside circle -->
+  <circle cx="130" cy="95" r="9" fill="#0284c7" opacity="0.8"/>
+  <circle cx="155" cy="92" r="8" fill="#e11d48" opacity="0.8"/>
+
+  <!-- Glass Sheen and Notch -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#1c0f06"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D MARBLES ================= -->
+  <!-- Impact Chalk Shockwave expanding OUT past phone bezel -->
+  <ellipse cx="195" cy="115" rx="58" ry="24" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="8,6" opacity="0.7" filter="url(#kc-glow)"/>
+  <ellipse cx="195" cy="115" rx="42" ry="18" fill="#fde68a" opacity="0.2" filter="url(#kc-glow)"/>
+
+  <!-- Deep Floating Shadow Cast by Hero Striker onto Screen and Rim -->
+  <ellipse cx="195" cy="142" rx="38" ry="15" fill="#000000" opacity="0.8" filter="url(#kc-shadow)"/>
+  <ellipse cx="255" cy="85" rx="18" ry="8" fill="#000000" opacity="0.6" filter="url(#kc-shadow)"/>
+  <ellipse cx="85" cy="140" rx="22" ry="9" fill="#000000" opacity="0.6" filter="url(#kc-shadow)"/>
+
+  <!-- HERO 3D GLASS STRIKER MARBLE (Huge, R=36, center 190, 85 popping forward out of screen) -->
+  <g transform="translate(190, 88)" filter="url(#kc-shadow)">
+    <!-- Base Translucent Glass Orb -->
+    <circle r="36" fill="url(#kc-glass-sphere)"/>
+    
+    <!-- Internal 3D Twisted Cat-Eye Petal Ribbon -->
+    <path d="M -22 18 C -10 -2, 8 20, 24 -14 C 12 -4, -14 -18, -22 18 Z" fill="url(#kc-swirl-orange)" opacity="0.85"/>
+    <path d="M -15 22 C -4 4, 15 14, 18 -20 C 8 -8, -6 -10, -15 22 Z" fill="#ffffff" opacity="0.4"/>
+
+    <!-- Bottom Caustic / Internal Reflection Glow -->
+    <ellipse cx="10" cy="24" rx="20" ry="8" fill="#6ee7b7" opacity="0.6" filter="url(#kc-glow)"/>
+
+    <!-- High-Gloss 3D Specular Highlight on Glass Surface -->
+    <ellipse cx="-13" cy="-14" rx="14" ry="7" fill="#ffffff" opacity="0.9" transform="rotate(-35 -13 -14)"/>
+    <circle cx="2" cy="-22" r="3.5" fill="#ffffff" opacity="0.75"/>
+    <ellipse cx="-22" cy="6" rx="4" ry="10" fill="#ffffff" opacity="0.3" transform="rotate(20 -22 6)"/>
+  </g>
+
+  <!-- SECONDARY MARBLE 1: Blue Marble flying out top-right beyond phone border -->
+  <g transform="translate(258, 62)" filter="url(#kc-shadow)">
+    <circle r="22" fill="url(#kc-glass-blue)"/>
+    <!-- Internal ribbon -->
+    <path d="M -12 10 C -4 -2, 6 12, 14 -8 C 6 -2, -6 -6, -12 10 Z" fill="#f43f5e" opacity="0.8"/>
+    <!-- Specular -->
+    <ellipse cx="-7" cy="-9" rx="8" ry="4" fill="#ffffff" opacity="0.85" transform="rotate(-30 -7 -9)"/>
+    <ellipse cx="6" cy="14" rx="10" ry="4" fill="#7dd3fc" opacity="0.5"/>
+  </g>
+
+  <!-- SECONDARY MARBLE 2: Amber Marble bursting out bottom-left border -->
+  <g transform="translate(86, 128)" filter="url(#kc-shadow)">
+    <circle r="20" fill="url(#kc-glass-amber)"/>
+    <path d="M -10 10 C -2 0, 8 10, 12 -6 C 4 0, -4 -4, -10 10 Z" fill="#22c55e" opacity="0.8"/>
+    <ellipse cx="-7" cy="-8" rx="7" ry="3.5" fill="#ffffff" opacity="0.85" transform="rotate(-30 -7 -8)"/>
+    <ellipse cx="5" cy="12" rx="9" ry="3.5" fill="#fde68a" opacity="0.5"/>
+  </g>
+
+  <!-- Flying Dust Particles and Sparks -->
+  <circle cx="140" cy="65" r="2.5" fill="#fef08a" filter="url(#kc-glow)"/>
+  <circle cx="170" cy="45" r="2" fill="#ffffff"/>
+  <circle cx="230" cy="125" r="3" fill="#fef08a"/>
+  <circle cx="275" cy="105" r="2" fill="#6ee7b7"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="64" height="22" rx="6" fill="#1f140c" stroke="#d97706" stroke-width="1.2" opacity="0.95"/>
+    <text x="32" y="15" fill="#d97706" font-family="system-ui, sans-serif" font-weight="900" font-size="11" letter-spacing="1" text-anchor="middle">KANCHA</text>
+  </g>
+</svg>

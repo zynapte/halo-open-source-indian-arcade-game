@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <rect width="320" height="200" fill="#14213D"/>
+  <text x="26" y="58" font-family="Space Grotesk, system-ui, sans-serif" font-size="30" font-weight="800" fill="#8FA0C8" opacity="0.5">3</text>
+  <text x="270" y="40" font-family="Space Grotesk, system-ui, sans-serif" font-size="34" font-weight="800" fill="#8FA0C8" opacity="0.45">9</text>
+  <text x="160" y="62" text-anchor="middle" font-family="Space Grotesk, system-ui, sans-serif" font-size="46" font-weight="800" fill="#F4F1E8">37</text>
+  <g font-family="Space Grotesk, system-ui, sans-serif" font-weight="800" text-anchor="middle">
+    <rect x="28" y="92" width="48" height="48" rx="12" fill="#C9C2AD"/><rect x="28" y="88" width="48" height="48" rx="12" fill="#F4F1E8"/>
+    <text x="52" y="123" font-size="26" fill="#14213D">5</text>
+    <text x="88" y="123" font-size="24" fill="#F4F1E8">×</text>
+    <rect x="100" y="88" width="48" height="48" rx="12" fill="#F4F1E8"/><text x="124" y="128" font-size="26" fill="#B8B09A">_</text>
+    <text x="160" y="123" font-size="24" fill="#F4F1E8">−</text>
+    <rect x="172" y="88" width="48" height="48" rx="12" fill="#F4F1E8"/><text x="196" y="128" font-size="26" fill="#B8B09A">_</text>
+    <text x="232" y="123" font-size="24" fill="#F4F1E8">+</text>
+    <rect x="244" y="88" width="48" height="48" rx="12" fill="#F4F1E8"/><text x="268" y="128" font-size="26" fill="#B8B09A">_</text>
+    <rect x="60" y="154" width="56" height="34" rx="10" fill="#8CC9B0"/><rect x="60" y="150" width="56" height="34" rx="10" fill="#CFEFE2"/><text x="88" y="174" font-size="20" fill="#0B6E4F">11</text>
+    <rect x="132" y="154" width="56" height="34" rx="10" fill="#8CC9B0"/><rect x="132" y="150" width="56" height="34" rx="10" fill="#CFEFE2"/><text x="160" y="174" font-size="20" fill="#0B6E4F">7</text>
+    <rect x="204" y="154" width="56" height="34" rx="10" fill="#8CC9B0"/><rect x="204" y="150" width="56" height="34" rx="10" fill="#CFEFE2"/><text x="232" y="174" font-size="20" fill="#0B6E4F">13</text>
+  </g>
+</svg>

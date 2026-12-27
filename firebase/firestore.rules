@@ -1,0 +1,137 @@
+rules_version = '2';
+
+// Nukkad Arcade: strict Firestore security rules ("row-level security" for Firebase).
+//
+// Principles
+//  1. Deny by default. Only the four paths below exist; everything else is closed.
+//  2. Only real signed-in players (Google or Apple). Guests and anonymous sessions never read or write.
+//  3. You can only touch your own documents (the document id is your uid).
+//  4. Every write is checked field by field: allowed fields only, correct types, sane ranges, text length and
+//     format, and the server clock for `updatedAt`.
+//  5. Totals and best scores only ever improve. Each write may only grow a total by a bounded amount, and writes
+//     to one document are rate limited, so a modified app cannot fill a leaderboard in one request.
+//  6. Lists must be bounded (a leaderboard page is at most 50 rows) so nobody can scrape the whole database.
+//  7. Players may delete their own data (privacy / account deletion).
+//
+// The app sends scores and coins itself, so rules cannot prove a run was earned; they cap the damage a hacked
+// client can do. Tests: firebase/tests/rules.test.ts (run with `pnpm --filter @halo/firebase test`).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---------------------------------------------------------------- helpers
+    function signedIn() {
+      return request.auth != null
+        && request.auth.token.firebase.sign_in_provider in ['google.com', 'apple.com'];
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function text(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+
+    // A nickname or avatar id: short, no markup characters.
+    function nickname(v) {
+      return text(v, 1, 20) && v.matches('^[^<>{}\\\\]+$');
+    }
+
+    function avatar(v) {
+      return text(v, 1, 32) && v.matches('^[A-Za-z0-9_-]+$');
+    }
+
+    function whole(v, min, max) {
+      return v is int && v >= min && v <= max;
+    }
+
+    // `updatedAt` must be the server's clock, and a document may change at most once every 2 seconds.
+    function freshTime(d) {
+      return d.updatedAt == request.time;
+    }
+
+    function notTooSoon() {
+      return request.time > resource.data.updatedAt + duration.value(2, 's');
+    }
+
+    function boundedList() {
+      return request.query.limit <= 50;
+    }
+
+    // ---------------------------------------------------------------- users/{uid}: coin totals (private)
+    // coins.earned and coins.spent only ever grow; the balance is earned - spent and can never be negative.
+    function coinsShape(d) {
+      return d.keys().hasOnly(['coins', 'updatedAt'])
+        && d.coins is map
+        && d.coins.keys().hasOnly(['earned', 'spent'])
+        && whole(d.coins.earned, 0, 100000000)
+        && whole(d.coins.spent, 0, 100000000)
+        && d.coins.spent <= d.coins.earned
+        && freshTime(d);
+    }
+
+    match /users/{uid} {
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid) && coinsShape(request.resource.data)
+        && request.resource.data.coins.earned <= 20000;
+      allow update: if isOwner(uid) && coinsShape(request.resource.data) && notTooSoon()
+        && request.resource.data.coins.earned >= resource.data.coins.earned
+        && request.resource.data.coins.spent >= resource.data.coins.spent
+        && request.resource.data.coins.earned - resource.data.coins.earned <= 20000
+        && request.resource.data.coins.spent - resource.data.coins.spent <= 20000;
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------------------------------------------------------------- boards/{gameId__mode}/entries/{uid}
+    // One entry per player per board. `value` is the score, negated for lower-is-better games, so a bigger value
+    // is always better and the rules can require "only replace with a better value".
+    function boardName(b) {
+      return b.matches('^[a-z0-9-]{1,40}__[a-z0-9-]{1,40}$');
+    }
+
+    function entryShape(d) {
+      return d.keys().hasOnly(['nickname', 'avatar', 'score', 'value', 'updatedAt'])
+        && nickname(d.nickname) && avatar(d.avatar)
+        && whole(d.score, 0, 1000000000)
+        && whole(d.value, -1000000000, 1000000000)
+        && (d.value == d.score || d.value == -d.score)
+        && freshTime(d);
+    }
+
+    match /boards/{board}/entries/{uid} {
+      allow get: if signedIn() && boardName(board);
+      allow list: if signedIn() && boardName(board) && boundedList();
+      allow create: if isOwner(uid) && boardName(board) && entryShape(request.resource.data);
+      allow update: if isOwner(uid) && boardName(board) && entryShape(request.resource.data) && notTooSoon()
+        && request.resource.data.value > resource.data.value;
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------------------------------------------------------------- central/{uid}: total XP and runs (public to players)
+    function centralShape(d) {
+      return d.keys().hasOnly(['nickname', 'avatar', 'xp', 'runs', 'updatedAt'])
+        && nickname(d.nickname) && avatar(d.avatar)
+        && whole(d.xp, 0, 1000000000)
+        && whole(d.runs, 0, 10000000)
+        && freshTime(d);
+    }
+
+    match /central/{uid} {
+      allow get: if signedIn();
+      allow list: if signedIn() && boundedList();
+      allow create: if isOwner(uid) && centralShape(request.resource.data);
+      allow update: if isOwner(uid) && centralShape(request.resource.data) && notTooSoon()
+        && request.resource.data.xp >= resource.data.xp
+        && request.resource.data.runs >= resource.data.runs
+        && request.resource.data.xp - resource.data.xp <= 100000
+        && request.resource.data.runs - resource.data.runs <= 1000;
+      allow delete: if isOwner(uid);
+    }
+
+    // ---------------------------------------------------------------- everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

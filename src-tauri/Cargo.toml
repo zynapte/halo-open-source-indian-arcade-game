@@ -1,0 +1,43 @@
+[package]
+name = "halo"
+version = "1.1.0"
+description = "Nukkad Arcade - Premium Arcade Collection"
+authors = ["Zynapte"]
+edition = "2021"
+publish = false
+
+[workspace]
+members = [
+  "crates/games_core_common",
+]
+
+[lib]
+name = "halo_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-log = "2"
+tauri-plugin-haptics = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4"] }
+rusqlite = { version = "0.41", features = ["bundled"] }
+rusqlite_migration = "2.7"
+mdns-sd = "0.21.7"
+local-ip-address = "0.6.13"
+
+[dev-dependencies]
+rusqlite = { version = "0.41", features = ["bundled"] }
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-barcode-scanner = "2"
+
+[features]
+# iOS rewarded ads (gen/apple/Sources/halo/AdBridge.swift). Set by scripts/ios-testflight.sh from HALO_ADMOB.
+admob = []

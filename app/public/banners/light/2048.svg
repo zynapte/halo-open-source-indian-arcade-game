@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <!-- Background Canvas -->
+    <linearGradient id="g2-canvas" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffdf7"/>
+      <stop offset="50%" stop-color="#fef4e2"/>
+      <stop offset="100%" stop-color="#fbe7c4"/>
+    </linearGradient>
+
+    <!-- Phone Chassis -->
+    <linearGradient id="g2-phone-case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="75%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="g2-phone-border" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd54f"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="g2-screen-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a122e"/>
+      <stop offset="100%" stop-color="#281744"/>
+    </linearGradient>
+
+    <!-- 3D Gold Hero 2048 Tile Gradients -->
+    <linearGradient id="g2-gold-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff8db"/>
+      <stop offset="15%" stop-color="#ffd54f"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="85%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#92400e"/>
+    </linearGradient>
+    <linearGradient id="g2-gold-bevel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <!-- Secondary 3D 1024 Tile (Amber) -->
+    <linearGradient id="g2-tile-1024" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="25%" stop-color="#fde047"/>
+      <stop offset="70%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#854d0e"/>
+    </linearGradient>
+
+    <!-- Secondary 3D 512 Tile (Sunset Coral) -->
+    <linearGradient id="g2-tile-512" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fed7aa"/>
+      <stop offset="25%" stop-color="#fb923c"/>
+      <stop offset="70%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </linearGradient>
+
+    <!-- Radial Halo Glow behind Hero Tile -->
+    <radialGradient id="g2-radiance" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde047" stop-opacity="0.8"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#d97706" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Floating Depth Shadows -->
+    <filter id="g2-hero-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="8" dy="20" stdDeviation="14" flood-color="#451a03" flood-opacity="0.22"/>
+    </filter>
+    <filter id="g2-soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="320" height="200" fill="url(#g2-canvas)"/>
+
+  <!-- Golden Ray Spotlights in Background -->
+  <polygon points="160,0 200,200 120,200" fill="#f59e0b" opacity="0.06"/>
+  <polygon points="260,0 320,180 220,200" fill="#ffd54f" opacity="0.04"/>
+
+  <!-- ================= 3D SMARTPHONE CHASSIS ================= -->
+  <!-- Shadow on Canvas -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#g2-hero-shadow)"/>
+  <!-- Phone Body -->
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#g2-phone-case)" stroke="url(#g2-phone-border)" stroke-width="1.8"/>
+  <!-- Screen Area -->
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#g2-screen-bg)"/>
+
+  <!-- Inside Screen: 4x4 2048 Matrix Grid -->
+  <g transform="translate(62, 42)" opacity="0.45">
+    <!-- Grid Slot Backgrounds -->
+    <rect x="0" y="0" width="26" height="26" rx="5" fill="#3b2b54"/>
+    <text x="13" y="17" fill="#cbd5e1" font-family="system-ui, sans-serif" font-weight="800" font-size="11" text-anchor="middle">2</text>
+    <rect x="32" y="0" width="26" height="26" rx="5" fill="#433160"/>
+    <text x="45" y="17" fill="#e2e8f0" font-family="system-ui, sans-serif" font-weight="800" font-size="11" text-anchor="middle">4</text>
+    <rect x="64" y="0" width="26" height="26" rx="5" fill="#4c3370"/>
+    <text x="77" y="17" fill="#f8fafc" font-family="system-ui, sans-serif" font-weight="800" font-size="11" text-anchor="middle">8</text>
+    <rect x="96" y="0" width="26" height="26" rx="5" fill="#583180"/>
+    <text x="109" y="17" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="10" text-anchor="middle">16</text>
+
+    <rect x="0" y="32" width="26" height="26" rx="5" fill="#69308a"/>
+    <text x="13" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="10" text-anchor="middle">32</text>
+    <rect x="32" y="32" width="26" height="26" rx="5" fill="#802890"/>
+    <text x="45" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="10" text-anchor="middle">64</text>
+    <rect x="64" y="32" width="26" height="26" rx="5" fill="#a02478"/>
+    <text x="77" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="9" text-anchor="middle">128</text>
+    <rect x="96" y="32" width="26" height="26" rx="5" fill="#c02658"/>
+    <text x="109" y="49" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="9" text-anchor="middle">256</text>
+  </g>
+
+  <!-- Notch and Glass Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.1"/>
+
+  <!-- ================= POP-OUT 3D HERO 2048 TILE ================= -->
+  <!-- Golden Radiance Aura behind the Hero Tile breaking past screen -->
+  <circle cx="195" cy="85" r="75" fill="url(#g2-radiance)"/>
+
+  <!-- Giant Contact Shadow Cast by Hero Tile on Glass and Bezel -->
+  <ellipse cx="195" cy="145" rx="52" ry="18" fill="#000000" opacity="0.85" filter="url(#g2-hero-shadow)"/>
+  <ellipse cx="108" cy="130" rx="24" ry="10" fill="#000000" opacity="0.65" filter="url(#g2-hero-shadow)"/>
+  <ellipse cx="260" cy="55" rx="20" ry="9" fill="#000000" opacity="0.65" filter="url(#g2-hero-shadow)"/>
+
+  <!-- SECONDARY TILE 1: 3D Sunset Coral "512" popping on bottom-left -->
+  <g transform="translate(108, 105) rotate(-14)" filter="url(#g2-hero-shadow)">
+    <!-- 3D Bevel base -->
+    <rect x="-20" y="-20" width="40" height="40" rx="8" fill="#7c2d12"/>
+    <rect x="-20" y="-22" width="40" height="40" rx="8" fill="url(#g2-tile-512)" stroke="#ffedd5" stroke-width="1.2"/>
+    <line x1="-16" y1="-21" x2="16" y2="-21" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+    <text x="0" y="4" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="14" text-anchor="middle">512</text>
+  </g>
+
+  <!-- SECONDARY TILE 2: 3D Golden Amber "1024" popping past top-right rim -->
+  <g transform="translate(258, 48) rotate(16)" filter="url(#g2-hero-shadow)">
+    <rect x="-20" y="-20" width="40" height="40" rx="8" fill="#713f12"/>
+    <rect x="-20" y="-22" width="40" height="40" rx="8" fill="url(#g2-tile-1024)" stroke="#fffbeb" stroke-width="1.2"/>
+    <line x1="-16" y1="-21" x2="16" y2="-21" stroke="#ffffff" stroke-width="2" opacity="0.85"/>
+    <text x="0" y="4" fill="#451a03" font-family="system-ui, sans-serif" font-weight="900" font-size="13" text-anchor="middle">1024</text>
+  </g>
+
+  <!-- HERO 3D GOLDEN TILE "2048" (Huge, Centered, Bursting Forward into Extreme Foreground) -->
+  <g transform="translate(195, 82) rotate(-5)" filter="url(#g2-hero-shadow)">
+    <!-- 3D Extrusion Side Wall (Depth Bevel) -->
+    <rect x="-46" y="-36" width="92" height="88" rx="16" fill="#78350f"/>
+    <rect x="-46" y="-32" width="92" height="84" rx="16" fill="#b45309"/>
+    
+    <!-- Front Face: Lustrous 3D Gold Gradient -->
+    <rect x="-46" y="-44" width="92" height="84" rx="16" fill="url(#g2-gold-tile)" stroke="url(#g2-gold-bevel)" stroke-width="2.5"/>
+
+    <!-- High-Gloss Diagonal Glass Reflection Sweep -->
+    <path d="M -44 -42 L 15 -42 L -25 38 L -44 38 Z" fill="#ffffff" opacity="0.25"/>
+
+    <!-- Top Edge Specular Highlight Rim -->
+    <path d="M -36 -42 L 36 -42" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.95"/>
+
+    <!-- Crown Emblem above the Number -->
+    <g transform="translate(0, -24)">
+      <polygon points="-14,8 -18,-2 -7,3 0,-8 7,3 18,-2 14,8" fill="#ffffff" filter="url(#g2-soft-glow)"/>
+      <circle cx="0" cy="-8" r="2.5" fill="#fde047"/>
+      <circle cx="-18" cy="-2" r="2" fill="#fde047"/>
+      <circle cx="18" cy="-2" r="2" fill="#fde047"/>
+    </g>
+
+    <!-- ICONIC, FULL, GLORIOUS "2048" LOGO TYPOGRAPHY -->
+    <!-- Text Drop Shadow -->
+    <text x="1" y="16" fill="#78350f" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="30" letter-spacing="-1" text-anchor="middle">2048</text>
+    <!-- Text Foreground White with Gold Rim -->
+    <text x="0" y="14" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="30" letter-spacing="-1" text-anchor="middle" filter="url(#g2-soft-glow)">2048</text>
+
+    <!-- Subtitle Banner -->
+    <rect x="-28" y="22" width="56" height="12" rx="4" fill="#78350f" opacity="0.7"/>
+    <text x="0" y="31" fill="#fef08a" font-family="system-ui, sans-serif" font-weight="900" font-size="7.5" letter-spacing="2" text-anchor="middle">LEGENDARY</text>
+  </g>
+
+  <!-- Golden Light Sparks and Floating Confetti in 3D Space -->
+  <polygon points="255,25 258,31 265,32 260,37 261,44 255,40 249,44 250,37 245,32 252,31" fill="#fde047" filter="url(#g2-soft-glow)"/>
+  <polygon points="135,35 137,39 142,40 138,44 139,49 135,46 131,49 132,44 128,40 133,39" fill="#ffffff" opacity="0.95"/>
+  <circle cx="270" cy="95" r="3.5" fill="#ffd54f" filter="url(#g2-soft-glow)"/>
+  <circle cx="145" cy="148" r="3" fill="#fde047"/>
+  <circle cx="235" cy="155" r="2.5" fill="#ffffff"/>
+
+  <!-- Game Title Badge in 3D Cyber Plate at Top Left -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="60" height="22" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1.2" opacity="0.95"/>
+    <text x="30" y="15" fill="#b45309" font-family="system-ui, sans-serif" font-weight="900" font-size="11" letter-spacing="1" text-anchor="middle">2048</text>
+  </g>
+</svg>

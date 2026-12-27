@@ -1,0 +1,17 @@
+{
+  "name": "@halo/firebase",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Firestore security rules and their tests",
+  "scripts": {
+    "deploy:rules": "firebase deploy --only firestore:rules,firestore:indexes",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-halo \"vitest run\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.38.1",
+    "vitest": "^4.1.12"
+  }
+}

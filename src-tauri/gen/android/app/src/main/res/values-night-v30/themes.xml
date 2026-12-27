@@ -1,0 +1,9 @@
+<resources>
+    <!-- Draw into the cutout on every edge (SHORT_EDGES is deprecated from Android 15). -->
+    <style name="Theme.halo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/splash_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>

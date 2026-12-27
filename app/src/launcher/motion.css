@@ -1,0 +1,243 @@
+/* Shared home-screen motion. Entrances use the motion tokens and --stagger (0 when motion is reduced);
+   looping effects use animation-play-state: var(--ambient) so they freeze when reduced. */
+
+@keyframes hs-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(40px, 30px) scale(1.2);
+  }
+}
+
+@keyframes hs-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hs-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hs-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hs-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes hs-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(3px);
+  }
+}
+
+@keyframes hs-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes hs-pop {
+  from {
+    transform: scale(0) rotate(-40deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes hs-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hs-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes hs-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  50%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes hs-border-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hs-green-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hs-flame {
+  0%,
+  100% {
+    transform: scale(1) rotate(-3deg);
+  }
+  50% {
+    transform: scale(1.18) rotate(3deg);
+  }
+}
+
+@keyframes hs-orange-glow {
+  to {
+    opacity: 1;
+  }
+}
+
+/* A section that fades up; --i sets its place in the sequence. */
+.hs-rise {
+  animation: hs-rise var(--motion-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* A glossy light streak that sweeps over an element on a loop. */
+.hs-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.hs-sheen::after {
+  display: none;
+}
+
+/* A list row that slides in; --i sets its place in the sequence. */
+.hs-slide {
+  animation: hs-slide-in var(--motion-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+/* A light streak across a cover when its .hs-hover ancestor is hovered or focused. */
+.hs-sweep::after {
+  display: none;
+}
+
+.hs-hover:hover .hs-sweep::after,
+.hs-hover:focus-visible .hs-sweep::after {
+  left: 130%;
+}
+
+/* Frosted-glass surface with a bright top edge. */
+/* A plain raised surface (the name is historical; there is no blur any more). */
+.hs-glass {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-1);
+}
+
+@keyframes hs-shine-text {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* White-to-neon gradient text that slowly flows. */
+/* Accent-coloured text. */
+.hs-neon-text {
+  color: var(--color-gold);
+}
+
+@keyframes hs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* A spinning accent ring around a round icon; set --ring-color on the element. */
+.hs-ring {
+  position: relative;
+  isolation: isolate;
+  border-radius: 50%;
+}
+
+.hs-ring::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--ring-color, #7c5cff);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+/* Gold pill button that gently pulses; used for claim actions. */
+.hs-claim {
+  font: inherit;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  background: var(--color-gold);
+  color: #1a0f00;
+}
+
+.hs-claim:active {
+  transform: scale(0.92);
+}
+
+.hs-claimed {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+/* Clamp text to two lines with an ellipsis. */
+.hs-clamp2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

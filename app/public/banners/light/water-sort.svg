@@ -1,0 +1,406 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <!-- Background Canvas -->
+    <linearGradient id="l-ws-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#f0f9ff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+
+    <!-- Ambient Radiance Backgrounds -->
+    <radialGradient id="l-ws-rad-cyan" cx="25%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.18"/>
+      <stop offset="60%" stop-color="#06b6d4" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="l-ws-rad-purple" cx="75%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.14"/>
+      <stop offset="60%" stop-color="#a855f7" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="l-ws-solved-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.35"/>
+      <stop offset="45%" stop-color="#34d399" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Phone Chassis Gradients -->
+    <linearGradient id="l-ws-phone-case" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="80%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="l-ws-phone-rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="l-ws-screen-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0fdf4"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#edf2f7"/>
+    </linearGradient>
+
+    <!-- Jewel Liquid Gradients for Light Theme -->
+    <!-- Cyan / Aquamarine -->
+    <linearGradient id="l-lq-cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="25%" stop-color="#06b6d4"/>
+      <stop offset="70%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="l-lq-cyan-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+
+    <!-- Purple / Amethyst -->
+    <linearGradient id="l-lq-purple" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="25%" stop-color="#8b5cf6"/>
+      <stop offset="70%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <linearGradient id="l-lq-purple-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5f3ff"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+
+    <!-- Amber Gold -->
+    <linearGradient id="l-lq-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b45309"/>
+      <stop offset="25%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="l-lq-amber-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fefce8"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+
+    <!-- Coral Red / Pink -->
+    <linearGradient id="l-lq-coral" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="25%" stop-color="#ef4444"/>
+      <stop offset="70%" stop-color="#fb7185"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="l-lq-coral-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff1f2"/>
+      <stop offset="100%" stop-color="#fb7185"/>
+    </linearGradient>
+
+    <!-- Emerald / Mint -->
+    <linearGradient id="l-lq-emerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#047857"/>
+      <stop offset="25%" stop-color="#10b981"/>
+      <stop offset="70%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="l-lq-emerald-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+
+    <!-- Pouring Arc Gradient -->
+    <linearGradient id="l-lq-stream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="35%" stop-color="#06b6d4"/>
+      <stop offset="75%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+
+    <!-- Glass Shading Gradients -->
+    <linearGradient id="l-glass-specular" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="20%" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <!-- Cork -->
+    <linearGradient id="l-cork-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#92400e"/>
+      <stop offset="25%" stop-color="#d97706"/>
+      <stop offset="60%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="l-ws-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="4" dy="12" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.14"/>
+    </filter>
+    <filter id="l-ws-tube-shadow" x="-40%" y="-20%" width="180%" height="150%">
+      <feDropShadow dx="3" dy="8" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.16"/>
+    </filter>
+    <filter id="l-ws-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Clean Canvas Background -->
+  <rect width="320" height="200" fill="url(#l-ws-bg)"/>
+  <rect width="320" height="200" fill="url(#l-ws-rad-cyan)"/>
+  <rect width="320" height="200" fill="url(#l-ws-rad-purple)"/>
+
+  <!-- Ambient Grid Dots -->
+  <g fill="#94a3b8" opacity="0.3">
+    <circle cx="20" cy="25" r="1"/><circle cx="50" cy="25" r="1"/><circle cx="270" cy="25" r="1"/><circle cx="300" cy="25" r="1"/>
+    <circle cx="20" cy="85" r="1"/><circle cx="300" cy="85" r="1"/>
+    <circle cx="20" cy="145" r="1"/><circle cx="300" cy="145" r="1"/>
+    <circle cx="20" cy="180" r="1"/><circle cx="50" cy="180" r="1"/><circle cx="270" cy="180" r="1"/><circle cx="300" cy="180" r="1"/>
+  </g>
+
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#0f172a" opacity="0.08" filter="url(#l-ws-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#l-ws-phone-case)" stroke="url(#l-ws-phone-rim)" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#l-ws-screen-bg)"/>
+
+  <!-- Inside Screen: Laboratory Backing & Stand -->
+  <g opacity="0.8">
+    <ellipse cx="152" cy="98" rx="80" ry="40" fill="rgba(6,182,212,0.06)"/>
+
+    <!-- Screen top status: Level pill -->
+    <rect x="122" y="34" width="60" height="13" rx="6.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+    <text x="152" y="43.5" font-family="'Space Grotesk', system-ui, sans-serif" font-weight="700" font-size="7.5" fill="#0284c7" text-anchor="middle" letter-spacing="1">LEVEL 12</text>
+
+    <!-- Lab Pedestal / Shelf -->
+    <rect x="58" y="146" width="188" height="6" rx="3" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.8"/>
+    <line x1="58" y1="147" x2="246" y2="147" stroke="#38bdf8" stroke-width="1" opacity="0.4"/>
+    <!-- Feet -->
+    <rect x="74" y="152" width="12" height="4" rx="1.5" fill="#cbd5e1"/>
+    <rect x="146" y="152" width="12" height="4" rx="1.5" fill="#cbd5e1"/>
+    <rect x="218" y="152" width="12" height="4" rx="1.5" fill="#cbd5e1"/>
+  </g>
+
+  <!-- Screen Glass Glare & Camera Notch -->
+  <rect x="134" y="29" width="36" height="5" rx="2.5" fill="#e2e8f0"/>
+  <path d="M48 28 L130 28 L64 168 L48 168 Z" fill="#ffffff" opacity="0.3"/>
+
+  <!-- ================= POP-OUT 3D HERO TEST TUBES ================= -->
+
+  <!-- Soft Diffuse Shadows on Screen Glass -->
+  <ellipse cx="88" cy="148" rx="18" ry="6" fill="#0f172a" opacity="0.18" filter="url(#l-ws-tube-shadow)"/>
+  <ellipse cx="148" cy="148" rx="20" ry="7" fill="#0f172a" opacity="0.18" filter="url(#l-ws-tube-shadow)"/>
+  <ellipse cx="208" cy="148" rx="18" ry="6" fill="#0f172a" opacity="0.18" filter="url(#l-ws-tube-shadow)"/>
+  <!-- Pouring Tube Tilt Shadow -->
+  <ellipse cx="258" cy="132" rx="24" ry="8" fill="#0f172a" opacity="0.15" transform="rotate(-15 258 132)" filter="url(#l-ws-tube-shadow)"/>
+
+  <!-- Radiance Aura for Solved Center Tube -->
+  <circle cx="148" cy="98" r="46" fill="url(#l-ws-solved-glow)"/>
+
+  <!-- ================= TUBE 1: PUZZLE TUBE (LEFT, x=74, y=52) ================= -->
+  <g transform="translate(74, 52)">
+    <clipPath id="l-t1-clip">
+      <path d="M 2 2 L 26 2 L 26 73 A 12 12 0 0 1 2 73 Z"/>
+    </clipPath>
+
+    <g clip-path="url(#l-t1-clip)">
+      <!-- Layer 1 (Bottom): Royal Purple -->
+      <rect x="2" y="65" width="24" height="24" fill="url(#l-lq-purple)"/>
+      <ellipse cx="14" cy="65" rx="12" ry="2.2" fill="url(#l-lq-purple-top)"/>
+
+      <!-- Layer 2: Amber Gold -->
+      <rect x="2" y="47" width="24" height="19" fill="url(#l-lq-amber)"/>
+      <ellipse cx="14" cy="47" rx="12" ry="2.2" fill="url(#l-lq-amber-top)"/>
+
+      <!-- Layer 3: Coral Red -->
+      <rect x="2" y="29" width="24" height="19" fill="url(#l-lq-coral)"/>
+      <ellipse cx="14" cy="29" rx="12" ry="2.2" fill="url(#l-lq-coral-top)"/>
+
+      <!-- Layer 4 (Top): Cyan -->
+      <rect x="2" y="11" width="24" height="19" fill="url(#l-lq-cyan)"/>
+      <ellipse cx="14" cy="11" rx="12" ry="2.2" fill="url(#l-lq-cyan-top)"/>
+
+      <!-- Liquid Internal Specular Highlights -->
+      <path d="M 2 11 L 5 11 L 5 80 L 2 80 Z" fill="#ffffff" opacity="0.35"/>
+      <path d="M 23 11 L 26 11 L 26 80 L 23 80 Z" fill="#0f172a" opacity="0.15"/>
+
+      <!-- Micro bubbles -->
+      <circle cx="9" cy="38" r="1" fill="#ffffff" opacity="0.7"/>
+      <circle cx="18" cy="22" r="1.3" fill="#ffffff" opacity="0.8"/>
+      <circle cx="11" cy="74" r="1.1" fill="#ffffff" opacity="0.6"/>
+    </g>
+
+    <!-- Glass Shell -->
+    <path d="M 0 0 L 28 0 A 2.2 2.2 0 0 1 28 4.4 L 26 4.4 L 26 73 A 12 12 0 0 1 2 73 L 2 4.4 L 0 4.4 A 2.2 2.2 0 0 1 0 0 Z"
+          fill="url(#l-glass-specular)" stroke="#94a3b8" stroke-width="1.2"/>
+    <ellipse cx="14" cy="1.5" rx="13" ry="2" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+    <!-- Specular highlight streak -->
+    <line x1="5" y1="8" x2="5" y2="70" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <line x1="23" y1="12" x2="23" y2="68" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- ================= TUBE 2: SOLVED TUBE WITH CORK (CENTER, x=134, y=44) ================= -->
+  <g transform="translate(134, 44)">
+    <clipPath id="l-t2-clip">
+      <path d="M 2 2 L 26 2 L 26 77 A 12 12 0 0 1 2 77 Z"/>
+    </clipPath>
+
+    <g clip-path="url(#l-t2-clip)">
+      <!-- Pure Full Emerald Liquid -->
+      <rect x="2" y="8" width="24" height="84" fill="url(#l-lq-emerald)"/>
+      <ellipse cx="14" cy="8" rx="12" ry="2.2" fill="url(#l-lq-emerald-top)"/>
+
+      <!-- Liquid Internal Specular Highlights -->
+      <path d="M 2 8 L 5 8 L 5 85 L 2 85 Z" fill="#ffffff" opacity="0.4"/>
+      <path d="M 23 8 L 26 8 L 26 85 L 23 85 Z" fill="#0f172a" opacity="0.15"/>
+
+      <!-- Bubbles -->
+      <circle cx="8" cy="62" r="1.4" fill="#ffffff" opacity="0.85"/>
+      <circle cx="18" cy="45" r="1.8" fill="#ffffff" opacity="0.9"/>
+      <circle cx="10" cy="24" r="1.2" fill="#ffffff" opacity="0.9"/>
+      <circle cx="17" cy="76" r="1.2" fill="#ffffff" opacity="0.75"/>
+    </g>
+
+    <!-- Glass Shell -->
+    <path d="M 0 0 L 28 0 A 2.2 2.2 0 0 1 28 4.4 L 26 4.4 L 26 77 A 12 12 0 0 1 2 77 L 2 4.4 L 0 4.4 A 2.2 2.2 0 0 1 0 0 Z"
+          fill="url(#l-glass-specular)" stroke="#94a3b8" stroke-width="1.2"/>
+    <ellipse cx="14" cy="1.5" rx="13" ry="2" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+    <line x1="5" y1="8" x2="5" y2="74" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+    <line x1="23" y1="12" x2="23" y2="72" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+
+    <!-- 3D Carved Wooden Cork Stopper -->
+    <g transform="translate(3, -9)">
+      <path d="M 2 0 L 20 0 L 21 8 A 2 2 0 0 1 19 11 L 3 11 A 2 2 0 0 1 1 8 Z" fill="url(#l-cork-wood)" stroke="#78350f" stroke-width="0.8"/>
+      <ellipse cx="11" cy="1.5" rx="9" ry="2" fill="#fef08a" opacity="0.9"/>
+      <line x1="5" y1="5" x2="17" y2="5" stroke="#fef9c3" stroke-width="0.8" opacity="0.8"/>
+    </g>
+
+    <!-- Sparkles / Celebratory Stars -->
+    <path d="M -5 18 L -3 22 L 1 24 L -3 26 L -5 30 L -7 26 L -11 24 L -7 22 Z" fill="#eab308" filter="url(#l-ws-glow)"/>
+    <path d="M 32 36 L 33.5 39 L 36.5 40.5 L 33.5 42 L 32 45 L 30.5 42 L 27.5 40.5 L 30.5 39 Z" fill="#10b981" filter="url(#l-ws-glow)"/>
+    <circle cx="-2" cy="50" r="1.5" fill="#f59e0b"/>
+    <circle cx="31" cy="14" r="1.8" fill="#eab308"/>
+  </g>
+
+  <!-- ================= TUBE 3: RECEIVING TUBE (CENTER-RIGHT, x=194, y=56) ================= -->
+  <g transform="translate(194, 56)">
+    <clipPath id="l-t3-clip">
+      <path d="M 2 2 L 26 2 L 26 69 A 12 12 0 0 1 2 69 Z"/>
+    </clipPath>
+
+    <g clip-path="url(#l-t3-clip)">
+      <!-- Royal Purple -->
+      <rect x="2" y="52" width="24" height="28" fill="url(#l-lq-purple)"/>
+      <ellipse cx="14" cy="52" rx="12" ry="2.2" fill="url(#l-lq-purple-top)"/>
+
+      <!-- Filling Cyan Layer -->
+      <rect x="2" y="24" width="24" height="29" fill="url(#l-lq-cyan)"/>
+
+      <!-- Dynamic Splash Wave Surface -->
+      <ellipse cx="14" cy="24" rx="12" ry="3" fill="url(#l-lq-cyan-top)"/>
+      <ellipse cx="14" cy="24" rx="7" ry="1.8" fill="#ffffff" opacity="0.95"/>
+      <ellipse cx="14" cy="24" rx="10" ry="2.4" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.9"/>
+
+      <!-- Splash bubbles -->
+      <circle cx="12" cy="31" r="1.6" fill="#ffffff" opacity="0.9"/>
+      <circle cx="16" cy="36" r="2.1" fill="#ffffff" opacity="0.95"/>
+      <circle cx="8" cy="42" r="1.4" fill="#ffffff" opacity="0.8"/>
+      <circle cx="17" cy="46" r="1.8" fill="#ffffff" opacity="0.85"/>
+
+      <!-- Specular edges -->
+      <path d="M 2 24 L 5 24 L 5 76 L 2 76 Z" fill="#ffffff" opacity="0.35"/>
+      <path d="M 23 24 L 26 24 L 26 76 L 23 76 Z" fill="#0f172a" opacity="0.15"/>
+    </g>
+
+    <!-- Glass Body -->
+    <path d="M 0 0 L 28 0 A 2.2 2.2 0 0 1 28 4.4 L 26 4.4 L 26 69 A 12 12 0 0 1 2 69 L 2 4.4 L 0 4.4 A 2.2 2.2 0 0 1 0 0 Z"
+          fill="url(#l-glass-specular)" stroke="#94a3b8" stroke-width="1.2"/>
+    <ellipse cx="14" cy="1.5" rx="13" ry="2" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.9"/>
+    <line x1="5" y1="8" x2="5" y2="66" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+    <line x1="23" y1="12" x2="23" y2="64" stroke="#ffffff" stroke-width="0.8" stroke-linecap="round" opacity="0.5"/>
+  </g>
+
+  <!-- ================= TUBE 4: TILTED POURING TUBE (RIGHT, x=270, y=28, ROTATED 52°) ================= -->
+  <g transform="translate(268, 28) rotate(52)" filter="url(#l-ws-shadow)">
+    <clipPath id="l-t4-clip">
+      <path d="M 2 2 L 26 2 L 26 73 A 12 12 0 0 1 2 73 Z"/>
+    </clipPath>
+
+    <g clip-path="url(#l-t4-clip)">
+      <!-- Royal Purple remaining -->
+      <rect x="2" y="44" width="24" height="40" fill="url(#l-lq-purple)"/>
+
+      <!-- Sloped Cyan Fluid -->
+      <polygon points="2,14 26,2 26,44 2,44" fill="url(#l-lq-cyan)"/>
+      <ellipse cx="14" cy="24" rx="13" ry="4" fill="url(#l-lq-cyan-top)" transform="rotate(-26 14 24)" opacity="0.8"/>
+
+      <!-- Air bubbles sliding up -->
+      <circle cx="10" cy="50" r="1.6" fill="#ffffff" opacity="0.8"/>
+      <circle cx="16" cy="38" r="1.3" fill="#ffffff" opacity="0.85"/>
+
+      <!-- Liquid edges -->
+      <path d="M 2 2 L 5 2 L 5 80 L 2 80 Z" fill="#ffffff" opacity="0.35"/>
+      <path d="M 23 2 L 26 2 L 26 80 L 23 80 Z" fill="#0f172a" opacity="0.15"/>
+    </g>
+
+    <!-- Glass Body of tilted tube -->
+    <path d="M 0 0 L 28 0 A 2.2 2.2 0 0 1 28 4.4 L 26 4.4 L 26 73 A 12 12 0 0 1 2 73 L 2 4.4 L 0 4.4 A 2.2 2.2 0 0 1 0 0 Z"
+          fill="url(#l-glass-specular)" stroke="#94a3b8" stroke-width="1.3"/>
+    <ellipse cx="14" cy="1.5" rx="13" ry="2" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.95"/>
+    <line x1="5" y1="6" x2="5" y2="70" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.85"/>
+  </g>
+
+  <!-- ================= DYNAMIC POURING STREAM & SPLASH EFFECT ================= -->
+  <!-- Outer stream stroke -->
+  <path d="M 248 45 C 232 45, 218 52, 208 77"
+        fill="none" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round" opacity="0.35"/>
+
+  <!-- Core saturated fluid stream -->
+  <path d="M 248 45 C 232 45, 218 52, 208 77"
+        fill="none" stroke="url(#l-lq-stream)" stroke-width="4.2" stroke-linecap="round"/>
+
+  <!-- Specular inner highlight streak of pouring stream -->
+  <path d="M 247 44 C 232 44, 219 50, 209 76"
+        fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.95"/>
+
+  <!-- Detached Airborne Droplets -->
+  <circle cx="236" cy="49" r="2.2" fill="#06b6d4"/>
+  <circle cx="235.5" cy="48.5" r="0.8" fill="#ffffff"/>
+
+  <circle cx="221" cy="57" r="1.8" fill="#0284c7"/>
+  <circle cx="220.6" cy="56.6" r="0.6" fill="#ffffff"/>
+
+  <circle cx="213" cy="69" r="1.4" fill="#38bdf8"/>
+
+  <!-- Splash droplets bouncing upward from receiving tube rim -->
+  <circle cx="202" cy="73" r="1.4" fill="#06b6d4"/>
+  <circle cx="214" cy="72" r="1.2" fill="#0284c7"/>
+  <circle cx="206" cy="68" r="1" fill="#ffffff"/>
+
+  <!-- Ambient Floating Bokeh Particles in Foreground -->
+  <circle cx="62" cy="80" r="1.5" fill="#06b6d4" opacity="0.35"/>
+  <circle cx="120" cy="140" r="2" fill="#10b981" opacity="0.35"/>
+  <circle cx="180" cy="65" r="1.2" fill="#8b5cf6" opacity="0.35"/>
+  <circle cx="282" cy="115" r="2" fill="#0284c7" opacity="0.35"/>
+
+  <!-- ================= BOTTOM TITLE BADGE ================= -->
+  <g transform="translate(75, 168)">
+    <rect x="0" y="0" width="170" height="23" rx="11.5"
+          fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" filter="url(#l-ws-shadow)"/>
+    <path d="M 12 1.5 L 158 1.5" stroke="rgba(255,255,255,0.8)" stroke-width="1" stroke-linecap="round"/>
+
+    <!-- Decorative color dots on badge -->
+    <circle cx="18" cy="11.5" r="3.2" fill="#06b6d4"/>
+    <circle cx="27" cy="11.5" r="3.2" fill="#8b5cf6"/>
+    <circle cx="36" cy="11.5" r="3.2" fill="#10b981"/>
+
+    <!-- Title text -->
+    <text x="104" y="15.2"
+          font-family="'Space Grotesk', system-ui, -apple-system, sans-serif"
+          font-weight="800" font-size="10.5" fill="#0f172a" text-anchor="middle" letter-spacing="1.4">WATER SORT</text>
+
+    <!-- Mini Star sparkle on badge -->
+    <path d="M 152 7.5 L 153.5 10 L 156 11.5 L 153.5 13 L 152 15.5 L 150.5 13 L 148 11.5 L 150.5 10 Z"
+          fill="#f59e0b"/>
+  </g>
+</svg>

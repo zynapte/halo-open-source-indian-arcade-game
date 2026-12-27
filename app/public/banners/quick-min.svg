@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="qm-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#03141a"/>
+      <stop offset="50%" stop-color="#062533"/>
+      <stop offset="100%" stop-color="#020d12"/>
+    </linearGradient>
+    <linearGradient id="qm-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#134759"/>
+      <stop offset="50%" stop-color="#07222c"/>
+      <stop offset="100%" stop-color="#165469"/>
+    </linearGradient>
+    <linearGradient id="qm-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#082f49"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <!-- 3D Chrome Stopwatch Rim -->
+    <linearGradient id="qm-chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#cbd5e1"/>
+      <stop offset="50%" stop-color="#64748b"/>
+      <stop offset="75%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <!-- 3D Number Orb Amber -->
+    <radialGradient id="qm-orb-num" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="30%" stop-color="#f59e0b"/>
+      <stop offset="70%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </radialGradient>
+    <filter id="qm-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="qm-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#qm-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#qm-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#qm-phone-body)" stroke="#38bdf8" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#qm-screen)"/>
+
+  <!-- Inside Screen: Racing Speedometer Graduations -->
+  <ellipse cx="140" cy="110" rx="60" ry="30" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,6" opacity="0.3"/>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#03141a"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D STOPWATCH and NUMBERS ================= -->
+  <!-- Shadow on screen -->
+  <ellipse cx="190" cy="140" rx="45" ry="16" fill="#000000" opacity="0.75" filter="url(#qm-shadow)"/>
+
+  <!-- HERO 3D CHROME STOPWATCH (Center 185, 82) -->
+  <g transform="translate(185, 82)" filter="url(#qm-shadow)">
+    <!-- Top Crown Button -->
+    <rect x="-6" y="-46" width="12" height="12" rx="2" fill="url(#qm-chrome)"/>
+    <rect x="-10" y="-48" width="20" height="4" rx="2" fill="url(#qm-chrome)"/>
+    <!-- Outer Heavy Chrome Bevel Ring -->
+    <circle r="36" fill="url(#qm-chrome)"/>
+    <!-- Dark Dial Face -->
+    <circle r="30" fill="#0f172a"/>
+    <!-- Ticking Graduations -->
+    <g stroke="#38bdf8" stroke-width="1.5" opacity="0.8">
+      <line x1="0" y1="-28" x2="0" y2="-22"/>
+      <line x1="28" y1="0" x2="22" y2="0"/>
+      <line x1="0" y1="28" x2="0" y2="22"/>
+      <line x1="-28" y1="0" x2="-22" y2="0"/>
+    </g>
+    <!-- Bright Red Stopwatch Needle Sweeping -->
+    <line x1="0" y1="4" x2="16" y2="-18" stroke="#ef4444" stroke-width="3" stroke-linecap="round" filter="url(#qm-glow)"/>
+    <circle cx="0" cy="0" r="4" fill="#ffffff"/>
+    <!-- Specular Arc on Chrome Glass -->
+    <path d="M -24 -14 A 28 28 0 0 1 18 -22" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.8"/>
+  </g>
+
+  <!-- POPPING OUT 3D SPEED NUMBER SPHERES ("1", "2", "3") -->
+  <!-- Number '1' (Top Right border) -->
+  <g transform="translate(255, 52)" filter="url(#qm-shadow)">
+    <circle r="19" fill="url(#qm-orb-num)" stroke="#ffffff" stroke-width="1.2"/>
+    <ellipse cx="-6" cy="-6" rx="6" ry="3" fill="#ffffff" opacity="0.85" transform="rotate(-30 -6 -6)"/>
+    <text x="0" y="6" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="16" text-anchor="middle" filter="url(#qm-glow)">1</text>
+  </g>
+
+  <!-- Number '3' (Bottom Left) -->
+  <g transform="translate(110, 115)" filter="url(#qm-shadow)">
+    <circle r="17" fill="url(#qm-orb-num)" stroke="#ffffff" stroke-width="1.2"/>
+    <ellipse cx="-5" cy="-5" rx="5" ry="2.5" fill="#ffffff" opacity="0.85" transform="rotate(-30 -5 -5)"/>
+    <text x="0" y="6" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="900" font-size="15" text-anchor="middle" filter="url(#qm-glow)">3</text>
+  </g>
+
+  <!-- Speed Lightning Sparks -->
+  <line x1="140" y1="60" x2="155" y2="55" stroke="#facc15" stroke-width="2.5" stroke-linecap="round" filter="url(#qm-glow)"/>
+  <circle cx="265" cy="115" r="3" fill="#38bdf8" filter="url(#qm-glow)"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="76" height="22" rx="6" fill="#07222c" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
+    <text x="38" y="15" fill="#38bdf8" font-family="system-ui, sans-serif" font-weight="900" font-size="10" letter-spacing="0.5" text-anchor="middle">QUICK MIN</text>
+  </g>
+</svg>

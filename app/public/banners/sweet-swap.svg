@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sw-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1f0718"/>
+      <stop offset="50%" stop-color="#3b082e"/>
+      <stop offset="100%" stop-color="#140310"/>
+    </linearGradient>
+    <linearGradient id="sw-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="50%" stop-color="#2e0854"/>
+      <stop offset="100%" stop-color="#701a75"/>
+    </linearGradient>
+    <linearGradient id="sw-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#701a75"/>
+      <stop offset="50%" stop-color="#c026d3"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <!-- 3D Glossy Candy Spheres -->
+    <radialGradient id="sw-color-bomb" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#4a154b"/>
+      <stop offset="70%" stop-color="#1f0718"/>
+      <stop offset="100%" stop-color="#050104"/>
+    </radialGradient>
+    <!-- Red Peppermint Swirl -->
+    <radialGradient id="sw-red-candy" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fecdd3"/>
+      <stop offset="30%" stop-color="#ef4444"/>
+      <stop offset="75%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#450a0a"/>
+    </radialGradient>
+    <!-- Yellow Lemon Hard Candy -->
+    <radialGradient id="sw-yellow-candy" cx="30%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="30%" stop-color="#eab308"/>
+      <stop offset="75%" stop-color="#a16207"/>
+      <stop offset="100%" stop-color="#422006"/>
+    </radialGradient>
+    <filter id="sw-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+    <filter id="sw-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#sw-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#sw-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#sw-phone-body)" stroke="#ec4899" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#sw-screen)"/>
+
+  <!-- Inside Screen: Candy Kingdom Grid -->
+  <g opacity="0.3">
+    <circle cx="70" cy="55" r="10" fill="#38bdf8"/>
+    <circle cx="100" cy="55" r="10" fill="#22c55e"/>
+    <circle cx="70" cy="85" r="10" fill="#eab308"/>
+    <circle cx="100" cy="85" r="10" fill="#ec4899"/>
+  </g>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#140310"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D CANDIES and COLOR BOMB ================= -->
+  <!-- Deep Drop Shadows -->
+  <ellipse cx="185" cy="140" rx="42" ry="16" fill="#000000" opacity="0.75" filter="url(#sw-shadow)"/>
+  <ellipse cx="255" cy="70" rx="20" ry="8" fill="#000000" opacity="0.6" filter="url(#sw-shadow)"/>
+  <ellipse cx="105" cy="130" rx="22" ry="10" fill="#000000" opacity="0.6" filter="url(#sw-shadow)"/>
+
+  <!-- HERO 3D COLOR BOMB (Disco ball with rainbow sprinkles) Center 185, 82 -->
+  <g transform="translate(185, 82)" filter="url(#sw-shadow)">
+    <!-- Dark Chocolate Base Sphere -->
+    <circle r="34" fill="url(#sw-color-bomb)" stroke="#3b0764" stroke-width="1.5"/>
+    
+    <!-- Shimmering 3D Rainbow Sprinkles on Bomb Surface -->
+    <rect x="-18" y="-12" width="8" height="4" rx="2" fill="#ef4444" transform="rotate(25 -18 -12)"/>
+    <rect x="10" y="-18" width="8" height="4" rx="2" fill="#3b82f6" transform="rotate(-35 10 -18)"/>
+    <rect x="-6" y="8" width="8" height="4" rx="2" fill="#22c55e" transform="rotate(45 -6 8)"/>
+    <rect x="12" y="10" width="8" height="4" rx="2" fill="#eab308" transform="rotate(-15 12 10)"/>
+    <rect x="-22" y="10" width="7" height="3.5" rx="1.7" fill="#ec4899" transform="rotate(-30 -22 10)"/>
+    <rect x="2" y="-22" width="7" height="3.5" rx="1.7" fill="#a855f7" transform="rotate(10 2 -22)"/>
+
+    <!-- High-Gloss Specular Highlight -->
+    <ellipse cx="-12" cy="-14" rx="12" ry="6" fill="#ffffff" opacity="0.9" transform="rotate(-30 -12 -14)"/>
+    <circle cx="2" cy="-20" r="3" fill="#ffffff" opacity="0.8"/>
+  </g>
+
+  <!-- SECONDARY 3D CANDY: Red Striped Hard Candy popping top right -->
+  <g transform="translate(254, 52) rotate(20)" filter="url(#sw-shadow)">
+    <circle r="22" fill="url(#sw-red-candy)"/>
+    <path d="M -18 0 Q 0 -10 18 0 Q 0 10 -18 0 Z" fill="#ffffff" opacity="0.6"/>
+    <ellipse cx="-8" cy="-8" rx="8" ry="4" fill="#ffffff" opacity="0.9" transform="rotate(-30 -8 -8)"/>
+  </g>
+
+  <!-- SECONDARY 3D CANDY: Yellow Candy popping bottom left -->
+  <g transform="translate(105, 115) rotate(-15)" filter="url(#sw-shadow)">
+    <circle r="19" fill="url(#sw-yellow-candy)"/>
+    <ellipse cx="-7" cy="-7" rx="7" ry="3.5" fill="#ffffff" opacity="0.9" transform="rotate(-30 -7 -7)"/>
+  </g>
+
+  <!-- Flying Sugar Crystals and Sparkles Bursting Out -->
+  <polygon points="135,45 137,50 142,51 138,55 139,60 135,57 131,60 132,55 128,51 133,50" fill="#ffffff" filter="url(#sw-glow)"/>
+  <polygon points="230,125 232,129 237,130 233,134 234,139 230,136 226,139 227,134 223,130 228,129" fill="#f43f5e" filter="url(#sw-glow)"/>
+  <circle cx="265" cy="115" r="3" fill="#eab308" filter="url(#sw-glow)"/>
+  <circle cx="160" cy="35" r="2.5" fill="#38bdf8"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="80" height="22" rx="6" fill="#2e0854" stroke="#ec4899" stroke-width="1.2" opacity="0.95"/>
+    <text x="40" y="15" fill="#ec4899" font-family="system-ui, sans-serif" font-weight="900" font-size="10" letter-spacing="0.5" text-anchor="middle">SWEET SWAP</text>
+  </g>
+</svg>

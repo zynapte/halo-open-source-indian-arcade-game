@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="100%" height="100%">
+  <defs>
+    <linearGradient id="gd-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="50%" stop-color="#fef08a"/>
+      <stop offset="100%" stop-color="#fde047"/>
+    </linearGradient>
+    <linearGradient id="gd-phone-body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#f8fafc"/>
+      <stop offset="75%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="gd-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#78350f"/>
+      <stop offset="50%" stop-color="#92400e"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+    <!-- 3D Wooden Grain Gradients -->
+    <linearGradient id="gd-wood-gilli" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="35%" stop-color="#fde68a"/>
+      <stop offset="70%" stop-color="#d97706"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+    <linearGradient id="gd-wood-danda" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="30%" stop-color="#d97706"/>
+      <stop offset="75%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#451a03"/>
+    </linearGradient>
+    <filter id="gd-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="8" dy="16" stdDeviation="12" flood-color="#78350f" flood-opacity="0.22"/>
+    </filter>
+    <filter id="gd-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3.5" result="glow"/>
+      <feMerge><feMergeNode in="glow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="320" height="200" fill="url(#gd-bg)"/>
+  
+  <!-- 3D Mobile Device Chassis -->
+  <rect x="42" y="24" width="220" height="152" rx="22" fill="#000000" opacity="0.65" filter="url(#gd-shadow)"/>
+  <rect x="40" y="20" width="224" height="156" rx="22" fill="url(#gd-phone-body)" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="48" y="28" width="208" height="140" rx="16" fill="url(#gd-screen)"/>
+
+  <!-- Inside Screen: Ground Pit (Gadda) -->
+  <ellipse cx="120" cy="115" rx="35" ry="14" fill="#451a03" opacity="0.7"/>
+
+  <!-- Notch and Glare -->
+  <rect x="130" y="32" width="44" height="6" rx="3" fill="#cbd5e1"/>
+  <path d="M48 28 L140 28 L60 168 L48 168 Z" fill="#ffffff" opacity="0.12"/>
+
+  <!-- ================= POP-OUT 3D GILLI and DANDA ================= -->
+  <!-- Impact Motion Swoosh Curve -->
+  <path d="M 80 155 Q 160 145 220 70" fill="none" stroke="#fef3c7" stroke-width="3" stroke-linecap="round" opacity="0.75" filter="url(#gd-glow)"/>
+
+  <!-- Shadow on screen -->
+  <ellipse cx="195" cy="130" rx="40" ry="14" fill="#000000" opacity="0.75" filter="url(#gd-shadow)"/>
+
+  <!-- 3D WOODEN DANDA (Striking Bat) sweeping upwards from bottom left -->
+  <g transform="translate(110, 140) rotate(-42)" filter="url(#gd-shadow)">
+    <rect x="-10" y="-80" width="20" height="160" rx="8" fill="url(#gd-wood-danda)" stroke="#78350f" stroke-width="1.5"/>
+    <line x1="-3" y1="-80" x2="-3" y2="80" stroke="#fef3c7" stroke-width="2" opacity="0.7"/>
+    <!-- Carved grip rings at base -->
+    <line x1="-10" y1="50" x2="10" y2="50" stroke="#451a03" stroke-width="2"/>
+    <line x1="-10" y1="60" x2="10" y2="60" stroke="#451a03" stroke-width="2"/>
+  </g>
+
+  <!-- HERO 3D SPINNING GILLI (Tapered wooden peg flying out of screen) -->
+  <g transform="translate(205, 68) rotate(34)" filter="url(#gd-shadow)">
+    <!-- 3D Tapered Hexagonal Gilli Body -->
+    <polygon points="-36,0 -20,-11 20,-11 36,0 20,11 -20,11" fill="url(#gd-wood-gilli)" stroke="#78350f" stroke-width="1.5"/>
+    <!-- Top Chamfer Highlight -->
+    <polygon points="-36,0 -20,-11 20,-11 36,0" fill="#ffffff" opacity="0.3"/>
+    <line x1="-20" y1="-11" x2="20" y2="-11" stroke="#ffffff" stroke-width="2" opacity="0.9"/>
+    <!-- Carved Wood Ring Marks -->
+    <line x1="-8" y1="-10" x2="-8" y2="10" stroke="#92400e" stroke-width="1.5"/>
+    <line x1="8" y1="-10" x2="8" y2="10" stroke="#92400e" stroke-width="1.5"/>
+  </g>
+
+  <!-- Dust Sparks flying in 3D Space -->
+  <circle cx="160" cy="100" r="3.5" fill="#fde68a" filter="url(#gd-glow)"/>
+  <circle cx="245" cy="50" r="2.5" fill="#fef3c7"/>
+  <circle cx="260" cy="95" r="3" fill="#d97706"/>
+
+  <!-- Title Badge -->
+  <g transform="translate(18, 16)">
+    <rect x="0" y="0" width="80" height="22" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1.2" opacity="0.95"/>
+    <text x="40" y="15" fill="#92400e" font-family="system-ui, sans-serif" font-weight="900" font-size="10" letter-spacing="0.5" text-anchor="middle">GILLI DANDA</text>
+  </g>
+</svg>

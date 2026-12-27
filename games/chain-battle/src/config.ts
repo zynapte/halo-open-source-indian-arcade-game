@@ -1,0 +1,23 @@
+export const CONFIG = {
+  cols: 6,
+  rows: 9,
+  maxWaves: 300,
+  aiThinkMs: 650,
+  stepMs: 260,
+  minStepMs: 110,
+  stepSpeedUp: 4,
+  overMs: 1200,
+  winScore: 200,
+  perCaptured: 2,
+  perChain: 5,
+  perKnockout: 25,
+  hardCandidates: 8,
+  playerColors: ['#FF3434', '#22E66B', '#286BFF', '#FFE600'],
+  colors: {
+    bg: '#080A10',
+    surface: '#121722',
+    grid: '#315C45',
+    text: '#F5F7FA',
+    muted: '#8A94A8',
+  },
+};

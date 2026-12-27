@@ -1,0 +1,23 @@
+packages:
+  - app
+  - packages/*
+  - games/*
+  - firebase
+
+onlyBuiltDependencies:
+  - esbuild
+  - simple-git-hooks
+allowBuilds:
+  # Optional install scripts: Firebase works without them, so keep them off.
+  '@firebase/util': false
+  esbuild: true
+  protobufjs: false
+  re2: false
+  simple-git-hooks: true
+
+overrides:
+  '@grpc/grpc-js@<1.13.6': '>=1.13.6'
+  'uuid@<11.1.1': '>=11.1.1'
+  '@opentelemetry/core@<2.8.0': '>=2.8.0'
+  'glob@>=9.0.0 <14.0.2': '>=14.0.2'
+  'minimatch@>=7.0.0 <11.0.1': '>=11.0.1'
