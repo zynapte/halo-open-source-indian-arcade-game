@@ -138,6 +138,7 @@
   "p2p.scanBad": "That is not a Nukkad Arcade room code",
   "p2p.scanDenied": "Allow camera access to scan the code",
   "p2p.address": "Address: {address}",
+  "p2p.lanDenied": "Allow access to nearby devices to play with friends",
   "p2p.bring.title": "Bring friends onto one network",
   "p2p.bring.body": "Local play needs everyone on the same Wi-Fi. No Wi-Fi? One phone can share its hotspot.",
   "p2p.bring.step1": "Ask a friend to turn on their phone hotspot, or connect everyone to the same Wi-Fi.",

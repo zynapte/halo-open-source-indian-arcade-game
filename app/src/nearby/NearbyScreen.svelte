@@ -23,7 +23,9 @@
   const discovery = !isIos(navigator.userAgent, navigator.maxTouchPoints);
 
   onMount(() => {
-    void appP2P.checkNetwork().then(() => discovery && appP2P.watch());
+    void appP2P.checkNetwork().then(async () => {
+      if (discovery) await appP2P.watch();
+    });
     return () => appP2P.unwatch();
   });
 </script>

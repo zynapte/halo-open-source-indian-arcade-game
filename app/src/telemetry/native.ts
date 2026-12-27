@@ -22,19 +22,13 @@ interface NotifyNative {
   subscribeTopic(topic: string, on: boolean): void;
 }
 
+import { askNativePermission } from '../boot/native-permission';
+
 declare global {
   interface Window {
     HaloFirebase?: FirebaseNative;
     HaloNotify?: NotifyNative;
-    __haloNotify?: { permission(granted: boolean): void };
   }
-}
-
-const ASK_TIMEOUT_MS = 60_000;
-let waiting: ((granted: boolean) => void) | null = null;
-
-if (typeof window !== 'undefined') {
-  window.__haloNotify = { permission: (granted) => waiting?.(granted) };
 }
 
 export const firebaseNative = (): FirebaseNative | null =>
@@ -59,15 +53,5 @@ export const canNotify = (): boolean => notifyNative() !== null;
 export function askNotificationPermission(): Promise<boolean> {
   const native = notifyNative();
   if (!native) return Promise.resolve(false);
-  if (native.granted()) return Promise.resolve(true);
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => finish(native.granted()), ASK_TIMEOUT_MS);
-    const finish = (granted: boolean): void => {
-      clearTimeout(timer);
-      waiting = null;
-      resolve(granted);
-    };
-    waiting = finish;
-    native.requestPermission();
-  });
+  return askNativePermission(native, '__haloNotify');
 }

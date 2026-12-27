@@ -56,6 +56,7 @@ export default [
     ignores: [
       '**/node_modules/**',
       '**/dist/**',
+      '**/.vite/**',
       'release/**',
       'src-tauri/**',
       '**/vite.config.ts',

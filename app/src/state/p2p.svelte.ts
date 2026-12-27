@@ -1,3 +1,5 @@
+import { t } from '../i18n';
+import { allowLocalNetwork } from '../nearby/local-network';
 import type { AppServices, NetworkInfo, P2PSession, PeerInfo, RoomInfo } from '@halo/game-sdk';
 
 type Status = 'idle' | 'hosting' | 'joining' | 'in-room';
@@ -10,6 +12,7 @@ let peers = $state<PeerInfo[]>([]);
 let status = $state<Status>('idle');
 let error = $state<string | null>(null);
 let stopDiscovery: (() => void) | null = null;
+let watchRequest = 0;
 let detach: (() => void)[] = [];
 
 function attach(next: P2PSession): void {
@@ -62,7 +65,10 @@ export const appP2P = {
   },
 
   /** Start listing nearby rooms. Safe to call repeatedly. */
-  watch(): void {
+  async watch(): Promise<void> {
+    const asked = ++watchRequest;
+    // The player may leave the screen while the system prompt is open.
+    if (!(await allowLocalNetwork()) || asked !== watchRequest) return;
     if (stopDiscovery || !services) return;
     stopDiscovery = services.p2pService.discover((list) => {
       const own = session?.room.code;
@@ -71,6 +77,7 @@ export const appP2P = {
   },
 
   unwatch(): void {
+    watchRequest += 1;
     stopDiscovery?.();
     stopDiscovery = null;
     rooms = [];
@@ -81,6 +88,7 @@ export const appP2P = {
     error = null;
     status = 'hosting';
     try {
+      if (!(await allowLocalNetwork())) throw new Error(t('p2p.lanDenied'));
       attach(await services.p2pService.host({ gameId, maxPlayers: 4 }));
     } catch (e) {
       fail(e);
@@ -100,6 +108,7 @@ export const appP2P = {
     error = null;
     status = 'joining';
     try {
+      if (!(await allowLocalNetwork())) throw new Error(t('p2p.lanDenied'));
       const joined = await connect();
       if (joined) attach(joined);
       else status = 'idle';

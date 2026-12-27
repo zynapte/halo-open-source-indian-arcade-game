@@ -124,7 +124,7 @@ the app does not use them to find your location.
 | Permission | Used for |
 |---|---|
 | Internet, network state | Ads, analytics, crash reports, push messages and online features |
-| Wi-Fi state, Wi-Fi multicast, nearby Wi-Fi devices | Nearby multiplayer |
+| Wi-Fi state, Wi-Fi multicast, nearby Wi-Fi devices, local network (Android 17+) | Nearby multiplayer |
 | Advertising ID | Rewarded ads (see section 4) |
 | Notifications (Android 13+) | "A life is back" alerts and push messages, only if you opt in |
 | Vibration | Haptic feedback, if you leave it on in Settings |

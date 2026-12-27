@@ -19,6 +19,10 @@ class MainActivity : TauriActivity() {
   private var multicastLock: WifiManager.MulticastLock? = null
   private var ads: AdBridge? = null
   private var notify: NotifyBridge? = null
+  private var lan: LanBridge? = null
+
+  private val localNetworkPermission =
+    registerForActivityResult(ActivityResultContracts.RequestPermission()) { lan?.onPermissionResult(it) }
 
   // Android 13+ notification permission prompt; the answer goes back to the page.
   private val notificationPermission =
@@ -50,6 +54,9 @@ class MainActivity : TauriActivity() {
     }
     notify = alerts
     webView.addJavascriptInterface(alerts, "HaloNotify")
+    val network = LanBridge(this, webView) { localNetworkPermission.launch(LanBridge.PERMISSION) }
+    lan = network
+    webView.addJavascriptInterface(network, "HaloLan")
     // Built without HALO_ADMOB=true: no bridge, no consent form, no SDK start; the page offers no ads.
     if (!BuildConfig.ADMOB_ENABLED) return
     val bridge = AdBridge(this, webView)
