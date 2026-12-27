@@ -2,13 +2,15 @@ use super::frames::{read_frame, write_frame};
 use super::{net, P2pState, EVT_CONN_CLOSED, EVT_CONN_OPEN, EVT_MESSAGE, MAX_CONNECTIONS};
 use crate::error::{AppError, AppResult};
 use serde::Serialize;
-use std::net::{Shutdown, TcpListener, TcpStream, ToSocketAddrs};
+use std::net::{Shutdown, SocketAddr, TcpListener, TcpStream, ToSocketAddrs};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 use tauri::{AppHandle, Emitter};
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
+#[cfg(target_os = "ios")]
+const PROMPT_WAIT: Duration = Duration::from_secs(15);
 
 pub struct ListenerHandle {
     stop: Arc<AtomicBool>,
@@ -114,13 +116,36 @@ pub fn host_stop(state: &Arc<P2pState>) -> AppResult<()> {
     Ok(())
 }
 
+#[cfg(not(target_os = "ios"))]
+fn open(target: &SocketAddr) -> std::io::Result<TcpStream> {
+    TcpStream::connect_timeout(target, CONNECT_TIMEOUT)
+}
+
+/// iOS answers "no route to host" at once while its local network prompt is still on screen, so keep trying
+/// long enough for the player to tap Allow.
+#[cfg(target_os = "ios")]
+fn open(target: &SocketAddr) -> std::io::Result<TcpStream> {
+    let deadline = std::time::Instant::now() + PROMPT_WAIT;
+    loop {
+        match TcpStream::connect_timeout(target, CONNECT_TIMEOUT) {
+            Err(e)
+                if e.kind() == std::io::ErrorKind::HostUnreachable
+                    && std::time::Instant::now() < deadline =>
+            {
+                std::thread::sleep(Duration::from_millis(500));
+            }
+            other => return other,
+        }
+    }
+}
+
 /// Open a connection to a host. Resolves once the TCP handshake is done.
 pub fn connect(app: &AppHandle, state: &Arc<P2pState>, host: &str, port: u16) -> AppResult<u32> {
     let target = (host, port)
         .to_socket_addrs()?
         .next()
         .ok_or_else(|| AppError::Invalid(format!("cannot resolve {host}")))?;
-    let stream = TcpStream::connect_timeout(&target, CONNECT_TIMEOUT)?;
+    let stream = open(&target)?;
     adopt(app, state, stream, false)
 }
 

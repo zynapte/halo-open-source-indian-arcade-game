@@ -69,7 +69,7 @@ targets:
         NSLocalNetworkUsageDescription: Nukkad Arcade connects to friends on the same Wi-Fi so you can play together.
         NSBonjourServices: [_haloarcade._tcp]
         CFBundleShortVersionString: 1.1.0
-        CFBundleVersion: "1.1.0.7"
+        CFBundleVersion: "1.1.0.8"
         # Rewarded ads. The app id must be present whenever the SDK is linked, even with ads switched off.
         GADApplicationIdentifier: ca-app-pub-2482047375211238~1441399439
         GADDelayAppMeasurementInit: true

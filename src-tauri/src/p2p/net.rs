@@ -16,6 +16,24 @@ fn is_lan(ip: &IpAddr) -> bool {
     }
 }
 
+/// Mobile data and VPN links. Carriers hand out private addresses too, but no friend can reach them.
+const UNREACHABLE: [&str; 8] = [
+    "pdp_ip", "rmnet", "wwan", "ccmni", "utun", "tun", "ppp", "ipsec",
+];
+/// Wi-Fi and hotspot names on iOS and Android: listed first, as joiners try addresses in order.
+const WIRELESS: [&str; 5] = ["en", "wlan", "bridge", "swlan", "ap"];
+
+fn starts_with_any(iface: &str, prefixes: &[&str]) -> bool {
+    prefixes.iter().any(|p| iface.starts_with(p))
+}
+
+/// Drop interfaces friends cannot reach and put wireless ones first.
+fn shareable(mut addrs: Vec<LocalAddr>) -> Vec<LocalAddr> {
+    addrs.retain(|a| !starts_with_any(&a.iface, &UNREACHABLE));
+    addrs.sort_by_key(|a| !starts_with_any(&a.iface, &WIRELESS));
+    addrs
+}
+
 /// Every private IPv4 address on this device (Wi-Fi, hotspot, ethernet).
 pub fn local_addrs() -> Vec<LocalAddr> {
     local_ip_address::list_afinet_netifas()
@@ -28,6 +46,7 @@ pub fn local_addrs() -> Vec<LocalAddr> {
                 })
                 .collect()
         })
+        .map(shareable)
         .unwrap_or_default()
 }
 
@@ -35,6 +54,23 @@ pub fn local_addrs() -> Vec<LocalAddr> {
 mod tests {
     use super::*;
     use std::net::{Ipv4Addr, Ipv6Addr};
+
+    #[test]
+    fn skips_mobile_data_and_lists_wifi_first() {
+        let addr = |iface: &str| LocalAddr {
+            iface: iface.into(),
+            ip: "10.0.0.2".into(),
+        };
+        let names: Vec<String> = shareable(
+            ["pdp_ip0", "eth0", "rmnet_data1", "utun3", "en0"]
+                .map(addr)
+                .into(),
+        )
+        .into_iter()
+        .map(|a| a.iface)
+        .collect();
+        assert_eq!(names, ["en0", "eth0"]);
+    }
 
     #[test]
     fn keeps_only_private_ipv4() {
